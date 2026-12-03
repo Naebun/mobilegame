@@ -4004,7 +4004,7 @@ const WEAPON_PARTS = {
 };
 
 // The weapons are modelled in Blender (scripts/blender/weapons.py) and stored as packed arrays in weapon-meshes.js:
-// the body, the shotgun's pump, the vinyl's platter ('cradle') and Naebun's hands and forearms ('hands', plus
+// the body, the shotgun's pump, the vinyl's platter ('cradle') and Freddie's hands and forearms ('hands', plus
 // 'handsPump' for the left hand that rides on the pump). A weapon missing from the data falls back to the procedural
 // WEAPON_PARTS above, without hands.
 function weaponFromData(w) {
@@ -4051,10 +4051,10 @@ const TORCH_LENS_OFF = 0x353a42;
 const TORCH_LENS_ON = 0xfff0d0;
 const TORCH_LENS_K = 7;
 
-// `hands: false` leaves Naebun's hands and forearms off (a floor pickup is just the gun).
+// `hands: false` leaves Freddie's hands and forearms off (a floor pickup is just the gun).
 // The torch: meshes `torch` (body and bracket) and `lens` (the glowing front lens) are children, and userData.lens
 // = { pos, dir } says where the beam starts and which way it points, in this group's frame. `torch` is whether it starts
-// mounted: by default yes for every gun but the pistol (Naebun fits that one by hand, see makeTorchAttach).
+// mounted: by default yes for every gun but the pistol (Freddie fits that one by hand, see makeTorchAttach).
 // userData.setTorch({ mounted, on, k }) changes that: an omitted mounted or on keeps its value, an omitted k is 1.
 export function makeWeaponModel(id, { hands = true, torch } = {}) {
   if (ARSENAL_WEAPON_IDS.includes(id)) return arsenal().makeWeaponModel(id, { hands, torch }); // the prepared arsenal
@@ -4131,7 +4131,7 @@ export function makeWeaponModel(id, { hands = true, torch } = {}) {
   return g;
 }
 
-// The attach rig for the pistol's torch: Naebun's left hand brings the loose torch module to the top of the slide, clicks it on and
+// The attach rig for the pistol's torch: Freddie's left hand brings the loose torch module to the top of the slide, clicks it on and
 // withdraws. The group is in the pistol viewmodel's frame (add it to the same root as makeWeaponModel('pistol')).
 // setPose(k), k 0..1: at 0 everything is out of frame at the lower left; the hand carries the torch in, seats it
 // (a push and a click) by k = seatK, where the loose torch is exactly the pistol's mounted one, then lets go and
@@ -4156,7 +4156,7 @@ export function makeTorchAttach() {
   if (!parts.torch || !parts.lens || !parts.attachHand) return { group, setPose() {}, seatK: ATTACH_SEAT_K };
   const hand = new THREE.Mesh(parts.attachHand, pbrMat());
   hand.name = 'attachHand';
-  const loose = new THREE.Group(); // the torch module in Naebun's hand, the same meshes as the mounted one
+  const loose = new THREE.Group(); // the torch module in Freddie's hand, the same meshes as the mounted one
   loose.name = 'looseTorch';
   const lens = new THREE.Mesh(parts.lens, new THREE.MeshBasicMaterial({ color: TORCH_LENS_OFF, fog: false }));
   lens.name = 'lens';
@@ -4604,7 +4604,7 @@ export function makeDrinkPickup(id) {
   return g;
 }
 
-// Naebun's hand: fingers (tubes) wrap round the drink at radius R, height gy; palm and back of the hand sit on +x.
+// Freddie's hand: fingers (tubes) wrap round the drink at radius R, height gy; palm and back of the hand sit on +x.
 function handGeo(R, gy, seed) {
   const rr = R + 0.012;
   const ring = (y, a0, a1, rad, lift = 0) => {
@@ -4658,7 +4658,7 @@ function aimForearm(mesh, w, e) {
   mesh.scale.set(1, len, 1);
 }
 
-const MOUTH = [-0.22, 0.09, 0.32]; // "Naebun's mouth" in viewmodel space (camera-local about 0, -0.18, -0.4)
+const MOUTH = [-0.22, 0.09, 0.32]; // "Freddie's mouth" in viewmodel space (camera-local about 0, -0.18, -0.4)
 const REST = [0.0, 0.03, 0.0];
 const ELBOW_R = [0.62, -0.62, 0.85];
 const ELBOW_L = [-0.7, -0.62, 0.85];
@@ -4889,7 +4889,7 @@ export function makeDrinkViewmodel(id) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Naebun himself (third-person model for the Last Orders spin)
+// Freddie himself (third-person model for the Last Orders spin)
 // ---------------------------------------------------------------------------------------------
 
 const F = {
@@ -4902,7 +4902,7 @@ const F_L1 = 0.3;
 const F_L2 = 0.36;
 const F_SHOULDER = [0.265, 1.38 - F_HIP, 0];
 
-function naebunGeo() {
+function freddieGeo() {
   const o = { seed: 21 };
   const arm = (hex) => bake([
     P(ball(0.085, 12, 8), hex, 'leather'),
@@ -5005,8 +5005,8 @@ function naebunGeo() {
   };
 }
 
-export function makeNaebun() {
-  const geo = once('naebun', naebunGeo);
+export function makeFreddie() {
+  const geo = once('freddie', freddieGeo);
   const mat = pbrMat();
   const meshes = [];
   const mk = (g, m, parent, x = 0, y = 0, z = 0) => {
@@ -5017,7 +5017,7 @@ export function makeNaebun() {
     return mesh;
   };
   const group = new THREE.Group();
-  group.name = 'naebun';
+  group.name = 'freddie';
   const root = new THREE.Group();
   group.add(root);
   const legL = mk(geo.leg, mat, root, -0.105, F_HIP, 0);

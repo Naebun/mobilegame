@@ -7,7 +7,7 @@ Placing them in any further level needs the owner's go-ahead for that level (see
 a person, heard, or seen on a phone.
 
 All numbers are normal mode (`ENEMY_DEFS` in `src/data.js`, comments there say what each does). Debug mode multiplies
-Naebun's damage, fire rate and health only; the enemies' own damage is not scaled and nothing was tuned against it.
+Freddie's damage, fire rate and health only; the enemies' own damage is not scaled and nothing was tuned against it.
 
 ## Map letters
 
@@ -31,16 +31,16 @@ to the running game. The game itself does not use it: the placed robots come fro
 ## 1. Fizzbang Shaken (Dr Fizzbang camp, melee, exploder)
 
 A squat fizzy can on spring legs, foam bubbling out of its top, a jagged grin, a pressure dial on its side. 30 hp, 3.6 m/s
-(Naebun runs at 4.4, so it can be outrun and shot from range).
+(Freddie runs at 4.4, so it can be outrun and shot from range).
 
 - **Rattle.** The rattle rate runs from 4 Hz at 14 m or more to 26 Hz at 2.5 m or less, linearly between. The model shakes
   harder with it (`setPose('walk', t, level)`) and the sound is a tick per rattle, higher and louder as the level climbs
   (`audio.rattle`, ticks closer than 30 ms are dropped).
 - **Telegraph.** Inside 3.4 m with a line of sight (or touching) it primes: a hiss, the can swells, glows red, foam heaves up,
   the eyes turn red and a red ring on the floor shows the blast's reach. It lunges at 5.0 m/s, steering at 1.6 rad/s (a
-  sidestep can beat the lunge). The fuse is 0.75 s. Touching Naebun bursts it, but never in the first 0.3 s of priming, so the
+  sidestep can beat the lunge). The fuse is 0.75 s. Touching Freddie bursts it, but never in the first 0.3 s of priming, so the
   telegraph is always at least 0.3 s.
-- **Burst.** On fuse end, on touch, or on death (shot, rocket, Last Orders). Radius 3.2 m. Naebun takes 32 at the centre,
+- **Burst.** On fuse end, on touch, or on death (shot, rocket, Last Orders). Radius 3.2 m. Freddie takes 32 at the centre,
   falling linearly to 35 percent at the edge (so 13 at 3 m, nothing beyond 3.2 m). Every other robot in range takes 45 falling
   the same way (a shield does not stop it). A Shaken in the blast primes at once with a fuse of 0.3 x (0.5 + distance / radius)
   seconds, so a row of Shakens ripples; one that the blast kills outright waits the same time before its own burst. A burst Shaken
@@ -55,14 +55,14 @@ lens, a rifle across its chest and a battery pack on its back. 40 hp, 2.3 m/s, w
 
 - **Behaviour.** Keeps 12 to 26 m away, backs off inside 12 m, strafes slowly, walks round cover to find a line of sight (it does
   not charge without one). With a line it charges.
-- **The shot.** Charge 1.65 s: the red laser follows Naebun for 1.1 s (it can swing at most 2.4 rad/s), then locks for 0.55 s
+- **The shot.** Charge 1.65 s: the red laser follows Freddie for 1.1 s (it can swing at most 2.4 rad/s), then locks for 0.55 s
   (thick, white-hot, a two-beep lock sound, a warning arc on the HUD's damage arcs for a Longshot out of view), then one
-  hitscan shot along the locked line for 38 if Naebun is within 0.5 m of the line and nothing solid is in the way. That 0.55 s
+  hitscan shot along the locked line for 38 if Freddie is within 0.5 m of the line and nothing solid is in the way. That 0.55 s
   lock is the dodge window: a sidestep of 0.6 m or more after the lock beats it (tested at 0.4 m hit, 0.6 m miss).
 - **Cover.** The line stops at the first wall or pillar (`world.raycast`), so standing behind either is safe. Low cover does not
   stop it (shots in this game never are). Losing sight for more than 0.5 s while tracking cancels the charge. Once locked it fires
   whatever happens.
-- **Visible in the dark.** The laser is additive HDR with `fog: false`, so it shows at any range and blooms. While it is on Naebun
+- **Visible in the dark.** The laser is additive HDR with `fog: false`, so it shows at any range and blooms. While it is on Freddie
   it stops about 1.2 m short of him (it has hit something), which also keeps the glare from running through the camera.
   The rifle is carried on the robot's centre line and the shot is a ray from the rifle's pivot, so what the laser shows is the
   shot's line (tested: the model's muzzle sits on that ray).
@@ -82,8 +82,8 @@ exist for her). 40 hp, walks at 1.7 m/s.
   on awake. Bodies stay visible on the floor while a Nurse of their area lives and the 14 s window is open.
 - **Kill order.** Kill her first and nothing comes back. Kill her mid-channel and the body stays down (tested, beam goes out at
   once). Leave her and the robot gets up.
-- **Flee.** Nearer than 9 m to Naebun she walks directly away, trying either side if blocked. She is a stationary target while
-  channelling and slower than Naebun otherwise, so she can always be caught.
+- **Flee.** Nearer than 9 m to Freddie she walks directly away, trying either side if blocked. She is a stationary target while
+  channelling and slower than Freddie otherwise, so she can always be caught.
 
 ### Revive, kills and the area-clear logic (the decision)
 
@@ -109,11 +109,11 @@ toothed mouth. 100 hp, 3.1 m/s, melee reach 2.0, 22 damage (windup 0.6 s, swing 
 - **Dormant.** In the level from the start (nothing appears from nowhere). Immovable (nothing pushes it, not even a shotgun
   blast), ignores gunfire noise and other robots waking its area, counts as a robot for its area and for the totals.
   `idle` state, drawn with the `dormant` pose.
-- **Wakes** when Naebun comes within 3.4 m **in sight** (a wall between them does not wake it), or when it is shot.
+- **Wakes** when Freddie comes within 3.4 m **in sight** (a wall between them does not wake it), or when it is shot.
 - **How it is hit while disguised (decision).** Exactly like a robot: the same cylinder (radius 0.62 from the model), 1.92 m
   tall (the machine, not the 2.45 m robot), headshots above 1.62 m, no armour. A level shot does the same to a dormant Mimic as to
   a Fizzbang (tested), and a shot that clears the top of the machine misses. The first hit does its damage and starts the unfold.
-- **Unfolding** takes 0.9 s. It can be hurt but cannot attack. It turns to face Naebun. After that it is an ordinary melee
+- **Unfolding** takes 0.9 s. It can be hurt but cannot attack. It turns to face Freddie. After that it is an ordinary melee
   robot, using the same chase, windup and swing code as the Fizzbang.
 - A Nurse can revive a dead Mimic: it gets up awake and does not fold back into a machine.
 

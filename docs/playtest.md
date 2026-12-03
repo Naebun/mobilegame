@@ -44,7 +44,7 @@ touch, so a drag that starts on it does not aim. Start aiming drags anywhere els
 | 1% low | The frame time that 99 percent of frames beat, and the rate it equals. This is the number that shows stutter. max is the single worst frame |
 | tier, ratio, buf | Quality tier, pixel ratio and the real drawing size in pixels. `(fixed)` means `?q=` pinned the tier. `(auto, was high)` means the game dropped quality by itself |
 | tris, calls, lights | From the renderer, for the whole frame including the weapon and the bloom passes. Lights counts every visible light, with point and spot lights in brackets |
-| size, L, area | Viewport, orientation, level and the area Naebun is standing in |
+| size, L, area | Viewport, orientation, level and the area Freddie is standing in |
 
 Pin the tier for measuring: `?perf&q=high`, then `?perf&q=medium`, then `?perf&q=low`. Without `?q` the game picks high
 and steps down on its own if frames stay under about 25 fps, and it remembers that choice in the browser for next time.

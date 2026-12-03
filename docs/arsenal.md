@@ -3,7 +3,7 @@
 Weapons, upgrades and collectibles from the full-game plan, built and tested ahead of the levels that will use them. The owner
 has since said to put them in the two levels that exist, so **they are placed**: the Airhorn, Grenade, Beam, the three upgrades
 and all ten records are on the floors of levels 1 and 2. What is where, and why, is in `docs/placement.md`, and
-`scripts/harness/arsenal-check.mjs` asserts it (`PLACED` in that file). They stay per level and per run, as built: Naebun
+`scripts/harness/arsenal-check.mjs` asserts it (`PLACED` in that file). They stay per level and per run, as built: Freddie
 starts each level with the pistol and no upgrade. Nothing here has been played by a person or seen on a phone.
 
 ## What exists

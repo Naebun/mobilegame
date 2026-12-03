@@ -60,7 +60,7 @@ pedal. No second tier of either is placed anywhere (the tiers exist if the owner
 - **Replace before adding.** In level 1 the Shaken replaces a Fizzbang and the Longshot replaces a Bampot, and in level 2 the
   Longshot replaces the Bampot in the Plague Cellar. Level 1 went from 19 to 21 robots (the Mimic and the Nurse are added) and
   level 2 from 24 to 27.
-- **The Nurse matters only if she is ignored.** She never walks to a body, her reach is 6 m, and she flees from Naebun inside
+- **The Nurse matters only if she is ignored.** She never walks to a body, her reach is 6 m, and she flees from Freddie inside
   9 m. A body can only be revived if it died within 6 m of her and in her sight. In both levels she starts within 6 m of one
   melee robot and a long way from any shooter. In the final bot runs she revived 0.0 to 0.1 robots a run.
 - **Cover and distance for the Shaken and the Longshot.** Neither is placed within 8 m (Shaken) or 14 m (Longshot) of the door

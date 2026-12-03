@@ -1,4 +1,4 @@
-// Naebun's Last Set, first-person edition. Level 1: the Cowgate.
+// Freddie's Last Set, first-person edition. Level 1: the Cowgate.
 // Owns the state machine, player, weapons, robots, projectiles, areas and doors, and the three.js renderer.
 // Content lives in data.js, the level in world.js, meshes in models.js, 2D drawing in hud.js and screens.js.
 // Contract for all of those: docs/fps-design.md.
@@ -53,7 +53,7 @@ const inputMode = () => S.settings.input || (mobileBrowser ? 'mobile' : 'pc');
 // and step down automatically if the device is clearly struggling. ?perf (or the P key) shows the readout in src/perf.js.
 const Q = { tier: 'high', fixed: false, ema: 1 / 60, frames: 0, last: 0, fps: 60 };
 let PERF = null; // the performance readout; null (one check per frame, nothing else) until switched on
-// Debug mode is a testing aid for Naebun only. It must never feed back into balance: enemies, weapons' base stats,
+// Debug mode is a testing aid for Freddie only. It must never feed back into balance: enemies, weapons' base stats,
 // areas and everything in data.js are tuned for normal mode alone.
 const DEBUG_MULT = { fire: 2, damage: 2, health: 2 };
 const NORMAL_MULT = { fire: 1, damage: 1, health: 1 };
@@ -394,10 +394,10 @@ function initRender(view) {
     }
   }
 
-  // Naebun himself, seen only when Last Orders pulls the camera out to third person
-  const naebun = M.makeNaebun ? M.makeNaebun() : fallbackNaebun();
-  naebun.group.visible = false;
-  scene.add(naebun.group);
+  // Freddie himself, seen only when Last Orders pulls the camera out to third person
+  const freddie = M.makeFreddie ? M.makeFreddie() : fallbackFreddie();
+  freddie.group.visible = false;
+  scene.add(freddie.group);
 
   // the laser: a white-hot core inside a wide magenta glow, both HDR so they bloom; unit length along -z
   const beam = new THREE.Group();
@@ -429,7 +429,7 @@ function initRender(view) {
   const pipeline = createPipeline(renderer, view, Q.tier);
   const fx = createFx(scene);
   fx.setQuality(FX_QUALITY[Q.tier]);
-  R = { renderer, scene, camera, hemi, fill, fillBase: 0, spot, tbeam, torchCfg: DEFAULT_TORCH, attachRig, wscene, wcam, wroot, models, flashes, impacts, explosions: [], flashT: 0, muzzleT: 0, pipeline, fx, look: null, drinkVms, beam, beamParts: [beamCore, beamMid, beamGlow], fov: 85, baseFov: 85, naebun };
+  R = { renderer, scene, camera, hemi, fill, fillBase: 0, spot, tbeam, torchCfg: DEFAULT_TORCH, attachRig, wscene, wcam, wroot, models, flashes, impacts, explosions: [], flashT: 0, muzzleT: 0, pipeline, fx, look: null, drinkVms, beam, beamParts: [beamCore, beamMid, beamGlow], fov: 85, baseFov: 85, freddie };
   applyAtmosphere();
   resize(view);
   initPerf();
@@ -526,8 +526,8 @@ function makeTorchBeam() {
   };
 }
 
-// Stand-in until models.js provides makeNaebun: a simple figure with a cannon, enough to see the spin.
-function fallbackNaebun() {
+// Stand-in until models.js provides makeFreddie: a simple figure with a cannon, enough to see the spin.
+function fallbackFreddie() {
   const g = new THREE.Group();
   const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 });
   const box = (w, h, d, x, y, z, c) => {
@@ -696,7 +696,7 @@ function wakeArea(areaId, exceptE) {
   for (const o of S.enemies) if (o !== exceptE && o.areaId === areaId && o.state === 'idle') wake(o, rand(0.15, 0.7));
 }
 
-// A gunshot or a shout: idle robots close enough, with a way to reach Naebun, come looking.
+// A gunshot or a shout: idle robots close enough, with a way to reach Freddie, come looking.
 function alertNear(x, z, range) {
   for (const e of S.enemies) {
     if (e.state !== 'idle' || e.wakeDelay >= 0) continue;
@@ -1010,7 +1010,7 @@ function fireBottle(e, off = 0) {
   let dx = p.x - e.x;
   let dz = p.z - e.z;
   const d = Math.hypot(dx, dz) || 1;
-  if (off) { // fan the volley out sideways around the line to Naebun
+  if (off) { // fan the volley out sideways around the line to Freddie
     const c = Math.cos(off);
     const sn = Math.sin(off);
     [dx, dz] = [dx * c - dz * sn, dx * sn + dz * c];
@@ -1287,7 +1287,7 @@ function updateLongshot(e, dt) {
   if (e.state === 'charge') {
     const total = C.track + C.lock;
     if (e.stateT < C.track) {
-      // tracking: the line follows Naebun, but only as fast as it can swing
+      // tracking: the line follows Freddie, but only as fast as it can swing
       if (los) e.loseT = 0;
       else if ((e.loseT += dt) > C.lose) {
         e.state = 'chase';
@@ -1309,7 +1309,7 @@ function updateLongshot(e, dt) {
     const oz = e.z + hz * pv.fwd;
     const wall = world.raycast(ox, oz, hx, hz, def.range);
     const cp = Math.max(0.3, Math.cos(e.aimPitch));
-    // the line runs to the first wall; if it is on Naebun it stops short of him (it has hit something), which also keeps
+    // the line runs to the first wall; if it is on Freddie it stops short of him (it has hit something), which also keeps
     // a glaring beam from running through the camera
     const along = (p.x - ox) * hx + (p.z - oz) * hz;
     const lateral = Math.abs((p.x - ox) * hz - (p.z - oz) * hx);
@@ -1343,7 +1343,7 @@ function updateLongshot(e, dt) {
   return true;
 }
 
-// The shot: a straight line from the rifle's pivot along the locked yaw and pitch. It hurts Naebun if Naebun is within the
+// The shot: a straight line from the rifle's pivot along the locked yaw and pitch. It hurts Freddie if Freddie is within the
 // line's half-width and the line is not stopped by a wall or pillar first. Low cover does not stop it.
 // How clear the camera is of a Longshot's laser, 0 (on top of it) to 1 (5 m or more away). models.js thins and dims the line by
 // it, so a line aimed at the player does not flood the screen. Only the drawing changes: the line itself is the shot line.
@@ -1438,7 +1438,7 @@ function updateNurse(e, dt) {
     return true;
   }
 
-  // chase: look for a body to revive, else keep out of Naebun's way
+  // chase: look for a body to revive, else keep out of Freddie's way
   e.checkT -= dt;
   if (e.checkT <= 0) {
     e.checkT = 0.2;
@@ -1463,7 +1463,7 @@ function updateNurse(e, dt) {
   let moving = false;
   let face = e.yaw;
   if (d < def.flee.from) {
-    // away from Naebun, round whatever is in the way: try the straight-away heading, then either side
+    // away from Freddie, round whatever is in the way: try the straight-away heading, then either side
     const sp = def.speed * e.speedMult * dt;
     let bestMv = null;
     let bestScore = -1;
@@ -1548,7 +1548,7 @@ function updateMimic(e, dt) {
   const p = S.player;
   const D = e.def.dormant;
   if (e.state === 'idle') {
-    // a drinks machine: noise and other robots waking do not touch it (wake() ignores it); only Naebun's nearness or a shot
+    // a drinks machine: noise and other robots waking do not touch it (wake() ignores it); only Freddie's nearness or a shot
     e.robot.setPose('dormant', e.animT, 0);
     e.checkT -= dt;
     if (e.checkT <= 0) {
@@ -1577,7 +1577,7 @@ function updateMimic(e, dt) {
 function hurtPlayer(amount, srcX, srcZ, melee) {
   const p = S.player;
   if (S.mode !== 'play' || p.health <= 0) return;
-  if (S.laser) return; // the spin makes Naebun untouchable
+  if (S.laser) return; // the spin makes Freddie untouchable
   if (buffOn('guard')) amount = Math.max(1, Math.round(amount * DRINKS.heavy.mult));
   p.health -= amount;
   p.hurt = 1;
@@ -1779,7 +1779,7 @@ function quickSwap() {
   else cycleWeapon();
 }
 
-// The weapons on show in the strip, in order: a prepared weapon appears once Naebun owns it. Drawing (buildHudState) and the
+// The weapons on show in the strip, in order: a prepared weapon appears once Freddie owns it. Drawing (buildHudState) and the
 // touch test (readControls) both use this, so the cell tapped is the cell drawn.
 function stripWeapons() {
   const p = S.player;
@@ -1972,14 +1972,14 @@ function explode(pr, x, y, z) {
     const fall = 1 - clamp(d / w.splashRadius, 0, 1) * 0.65;
     damageEnemy(e, w.splashDamage * fall * m.damage, false, x, z, w.knock, { pierce: true });
   }
-  // Naebun is hurt by their own rocket if it goes off close. Cover stops it, as it does for robots' blasts.
+  // Freddie is hurt by their own rocket if it goes off close. Cover stops it, as it does for robots' blasts.
   const p = S.player;
   const dp = Math.hypot(p.x - x, p.z - z);
   if (w.selfDamage && dp < w.selfRadius && (dp < 0.5 || world.los(x, z, p.x, p.z))) {
     const fall = 1 - (1 - w.selfFloor) * clamp(dp / w.selfRadius, 0, 1);
     hurtPlayer(Math.round(w.selfDamage * fall), x, z, false);
     if (!S.laser) {
-      // straight away from the burst; if it is right on Naebun, back the way they are facing
+      // straight away from the burst; if it is right on Freddie, back the way they are facing
       const ax = dp > 0.1 ? (p.x - x) / dp : Math.sin(p.yaw);
       const az = dp > 0.1 ? (p.z - z) / dp : Math.cos(p.yaw);
       p.kx = ax * w.selfPush * fall;
@@ -2224,7 +2224,7 @@ function vaporise(e, p) {
   if (R) R.fx.explosion(e.x, e.h * 0.5, e.z, 1.6);
 }
 
-// Kills every non-boss robot with a clear line to Naebun inside the beam's arc (and, at the very end, any that
+// Kills every non-boss robot with a clear line to Freddie inside the beam's arc (and, at the very end, any that
 // slipped through), as the view spins. Bosses are never touched.
 function updateLaser(dt) {
   const L = S.laser;
@@ -2641,7 +2641,7 @@ function placeCamera() {
   roll += (Math.random() - 0.5) * sh * 0.2;
   let fov = R.baseFov;
 
-  // Last Orders: ease out to a third-person camera behind and above Naebun, looking at him
+  // Last Orders: ease out to a third-person camera behind and above Freddie, looking at him
   const k = S.camK;
   if (k > 0) {
     const e = k * k * (3 - 2 * k);
@@ -2672,8 +2672,8 @@ function placeCamera() {
   camera.position.set(cx, y, cz);
   camera.rotation.set(pitch, yaw, roll);
 
-  // Naebun appears once the camera is out, spinning with the cannon; the beam leaves the cannon
-  const F = R.naebun;
+  // Freddie appears once the camera is out, spinning with the cannon; the beam leaves the cannon
+  const F = R.freddie;
   F.group.visible = S.mode === 'play' && k > 0.2;
   if (F.group.visible) {
     F.group.position.set(p.x, 0, p.z);

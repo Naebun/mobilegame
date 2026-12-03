@@ -1,4 +1,4 @@
-# Handover: Naebun's Last Set
+# Handover: Freddie's Last Set
 
 Written so the chat can be cleared and work resumed from a cold start. Read this, then `CLAUDE.md`, `ROADMAP.md` and
 `README.md`. The status section is the part most likely to be stale, so check it against `git log` first.
@@ -13,12 +13,12 @@ Written so the chat can be cleared and work resumed from a cold start. Read this
 - Robots are melee ("Dr Fizzbang") or ranged ("Bampot and Nephew"). Invented names, never real brands.
 - Controls: two grey boxes, left moves, right aims and auto-fires, no aim assist. Unlimited ammo, limited clips.
 - Last Orders (the super drink) never triggers in the boss room, does not stop time, and switches to a third-person
-  camera while Naebun spins.
+  camera while Freddie spins.
 - Org style: British English, plain peer tone, no em dashes. Say what is verified and what is assumed.
 
 ## The game in one paragraph
 Portrait first-person 3D horror shooter for the phone browser, set in a Cowgate basement club in Edinburgh. Dark
-comedy, light Scottish voice. Six linear areas, pre-placed sleeping robots that wake on noticing Naebun, doors that
+comedy, light Scottish voice. Six linear areas, pre-placed sleeping robots that wake on noticing Freddie, doors that
 open when an area is clear, four floor-pickup weapons, a Bouncer boss. Drinks are the power-ups, each with a
 first-person drinking animation. Three.js r160 is vendored, plain ES modules, no backend. Full-game plan (about two
 hours, 8 to 10 levels, iOS from the last four years) is in `docs/full-game-plan.md`.
@@ -41,7 +41,7 @@ from `main`.
   medium, low), auto-drop when frames run slow, `?q=low|medium|high`, `?perf`, `?test`.
 - **World** (`src/world.js`): PBR brick, stone, timber and plaster from generated data textures, baked AO and light
   pools, mirror ball, light shafts. 11 drink pickups and 3 weapons placed, none in the boss room.
-- **Models** (`src/models.js`): battered robots, weapons, pickups, projectiles, drink pickups and viewmodels, Naebun
+- **Models** (`src/models.js`): battered robots, weapons, pickups, projectiles, drink pickups and viewmodels, Freddie
   for the third-person view.
 - **Drinks** (`src/data.js` `DRINKS`, `docs/drinks.md`): Dram (heal), Orange (speed), Heavy (guard), Energy (rapid
   fire), Last Orders (laser).
@@ -55,7 +55,7 @@ Done and verified headless (now on `main`): the models agent's work is integrate
 (casual 100, good 100, sloppy 93 percent). The Claude Artifact was republished as version 7 and includes all of this.
 
 Still open:
-1. Review screenshots of each drinking animation and the Naebun third-person spin. Level and robot shots were
+1. Review screenshots of each drinking animation and the Freddie third-person spin. Level and robot shots were
    reviewed. The others were only checked by the models agent.
 2. Cost on a real phone is unknown. Software numbers are in `ROADMAP.md`. High and medium cost about the same there,
    so tiers may need re-spacing once a phone has been tried.
@@ -95,7 +95,7 @@ extrude, bevel and primitive operators (they order output by pointer hash). The 
 are still code. About 19k triangles for all five drinks and 370 KB of source; trim segment counts in `drinks.py` first
 if load time matters.
 
-**Weapons and hands.** `scripts/blender/weapons.py` models the five weapons and Naebun's hands and forearms and writes
+**Weapons and hands.** `scripts/blender/weapons.py` models the five weapons and Freddie's hands and forearms and writes
 `src/weapon-meshes.js` (same packed format, about 620 KB, byte-for-byte reproducible). Parts: `body`, `pump` (shotgun fore-end,
 with the left hand as its child), `cradle` (vinyl platter; the record is still code so it can spin) and `hands`. Muzzle
 and lamp positions travel in the data. `makeWeaponModel(id, { hands: false })` leaves the hands off (pickups use it);
@@ -107,7 +107,7 @@ Textures: decided and built, see the Textures section.
 
 ## Open questions for the owner
 1. Whether the baked textures look right on a phone (30 MB of texture memory is an estimate, never measured), and whether carpet
-   should be baked too (it is still generated; we would not). Say if the robots or Naebun should move to Blender too.
+   should be baked too (it is still generated; we would not). Say if the robots or Freddie should move to Blender too.
 2. Playtest feedback on difficulty and look.
 
 ## Landscape (branch `level-2`)
@@ -149,7 +149,7 @@ mini horn (it sat 0.04 m down the throat); the vinyl gooseneck peaks 0.034 m low
 beside the barrel (the horn lamp that had the problem is the launcher's). Not seen: a real phone.
 
 ## Blender assets (weapons, hands, props)
-Drinks, weapons (with their torches) plus Naebun's hands, and 27 level props are modelled in Blender and generated into data modules
+Drinks, weapons (with their torches) plus Freddie's hands, and 27 level props are modelled in Blender and generated into data modules
 (`src/drink-meshes.js`, `src/weapon-meshes.js`, `src/prop-meshes.js`) by `scripts/blender/{drinks,weapons,props}.py`. Never
 edit the output; each is reproducible (run twice and `cmp`). `models.js` decodes weapons and falls back to the older procedural
 models; `world.js` places props with `placeProp` and falls back to procedural props (the low tier uses them, to stay inside
@@ -245,9 +245,9 @@ every bot number: `docs/difficulty.md`.
 - **Where the table is.** `DIFFICULTY` (damage, health, speed, wind-up per mode), `TELEGRAPH_FLOOR` and `defFor(kind, mode)` are in one
   block at the end of `src/data.js`. `spawnEnemy` in `game3d.js` calls `defFor`, so a robot's `e.def` already carries the scaled
   numbers and no attack code changed. Normal returns the base `ENEMY_DEFS` entry itself.
-- **What it touches.** Robot damage (melee, slam, bottles, Longshot shot, Shaken blast on Naebun), hp (so boss bars, the Nurse's 60
+- **What it touches.** Robot damage (melee, slam, bottles, Longshot shot, Shaken blast on Freddie), hp (so boss bars, the Nurse's 60
   percent revive and the enrage threshold follow), walk speed (and the Shaken's lunge) and wind-ups (melee windup, Bampot aim, slam,
-  Longshot track and lock, Shaken fuse, Mimic unfold), none below 0.35 s. Not Naebun, not pickups, not stun, not score, not
+  Longshot track and lock, Shaken fuse, Mimic unfold), none below 0.35 s. Not Freddie, not pickups, not stun, not score, not
   projectile speed, not cooldowns. Debug mode is independent and stacks.
 - **Screens and flow.** `screens.buttons('difficulty', ...)` and `drawDifficulty`; `game3d.js` has the `difficulty` mode, the key
   handler (1 to 3, Up, Down, Enter, Escape), `setDifficulty`/`startMode` and the `?difficulty=hard|extra` shortcut. The mode shows on
@@ -265,6 +265,6 @@ every bot number: `docs/difficulty.md`.
   numbers are therefore samples, about plus or minus 9 points at 50 percent. `--difficulty` is in `scripts/sim3d.mjs`.
 - **Checks.** `combat-check` (multipliers, floors, every kind, debug stacking), `difficulty-check` (save, flow, keys, debug writes
   nothing), `ui-check` (the screen at 12 sizes), the smoke test (the flow in a browser).
-- **Open.** A human playtest of both modes. The Longshot's shot is 67 on Extra Hard, which is two thirds of Naebun's health in one hit, and
+- **Open.** A human playtest of both modes. The Longshot's shot is 67 on Extra Hard, which is two thirds of Freddie's health in one hit, and
   Longshots are now placed (the Cowgate dancefloor, the Plague Cellar), so a playtest should look at that first. The multipliers
   were tuned before placement and the placement bots, so re-run the three modes on the merged maps.

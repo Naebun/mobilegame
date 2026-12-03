@@ -233,7 +233,7 @@ export function door() {
   noise(t, 0.5, 0.2, sfxBus, { type: 'bandpass', freq: 300, to: 900 });
 }
 
-// A heavy robot fist landing on Naebun.
+// A heavy robot fist landing on Freddie.
 export function melee() {
   if (!running()) return;
   const t = ac.currentTime;
@@ -513,7 +513,7 @@ export function beamHum(on, k = 0) {
   b.hum.o.frequency.setTargetAtTime(98 + k * 24, t, 0.1);
 }
 
-// The grenade leaving Naebun's hand: a short whoosh and a clink of the pin.
+// The grenade leaving Freddie's hand: a short whoosh and a clink of the pin.
 export function grenadeThrow() {
   if (!running()) return;
   const t = ac.currentTime;

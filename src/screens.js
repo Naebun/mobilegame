@@ -26,7 +26,7 @@ export const DEATH_LINES_3D = [
   'Reviewed: one star. "Dead on arrival."',
   'Beaten by a fizzy drink. In your own club.',
   'The robots were not feeling the set.',
-  'Last orders, Naebun.',
+  'Last orders, Freddie.',
   'Not the first DJ to get booed off in Edinburgh.',
   'Aye, it is like that on a Saturday.',
   'You have had worse Fringe gigs.',
@@ -284,8 +284,8 @@ export function drawTitle(ctx, view, state) {
   drawSkyline(ctx, view.w, view.h);
   ctx.globalAlpha = 1;
 
-  const f = fit(ctx, "NAEBUN'S", F.w - 40, big, 800, 28);
-  heavy(ctx, "NAEBUN'S", cx, cy, f.size, MAGENTA);
+  const f = fit(ctx, "FREDDIE'S", F.w - 40, big, 800, 28);
+  heavy(ctx, "FREDDIE'S", cx, cy, f.size, MAGENTA);
   // the neon sign stutters now and then
   const flick = Math.floor(t * 14) % 41 === 0 || Math.floor(t * 14) % 41 === 2 ? 0.55 : 1;
   ctx.globalAlpha = flick;
@@ -1027,7 +1027,7 @@ export function drawComplete(ctx, view, state) {
   heavy(ctx, f.str, cx, y0 - (1 - a) * 12, f.size, AMBER);
   let y = y0 + (F.land ? 38 : 44);
   y += paragraph(ctx, str(st.line) || 'The Cowgate is quiet. Mostly.', cx, y, F.w - 48, 18, '#ffffff', 'center', 600);
-  y += paragraph(ctx, str(st.sub) || 'Naebun gets paid in exposure.', cx, y + 4, F.w - 48, 15, '#e5e0f5', 'center', 500);
+  y += paragraph(ctx, str(st.sub) || 'Freddie gets paid in exposure.', cx, y + 4, F.w - 48, 15, '#e5e0f5', 'center', 500);
 
   // stats row
   const kills = Math.floor(num(st.kills));

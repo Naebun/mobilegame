@@ -393,7 +393,7 @@ export function runOnce(seed, skillName, opts = {}) {
       p.pitch += Math.max(-4 * DT, Math.min(4 * DT, wantPitch - p.pitch));
     }
     if (target && seen && Math.abs(dyaw) < sk.tol + 0.05 && busyT <= 0) firing = true;
-    // never shoot a Shaken that is inside its own blast of Naebun: it bursts when it dies
+    // never shoot a Shaken that is inside its own blast of Freddie: it bursts when it dies
     if (firing && target.def.ai === 'shaken' && tdist < target.def.burst.radius + 0.3) firing = false;
 
     // weapon choice: shotgun up close, launcher on the boss or groups, SMG otherwise

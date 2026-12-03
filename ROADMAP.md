@@ -17,7 +17,7 @@ place them and what is not verified: `docs/arsenal.md`. Nothing has been played 
 ## Hard and Extra Hard (built, owner's request)
 Three difficulties, all open from the start, picked on a new screen on the NEW GAME path (title, difficulty, controls, START) and
 saved so CONTINUE resumes in the same mode. They multiply robot damage, health, speed and wind-up (the `DIFFICULTY` table in
-`src/data.js`), nothing else: same maps, same pickups, Naebun untouched, no telegraph under 0.35 s. Best scores are kept per mode and
+`src/data.js`), nothing else: same maps, same pickups, Freddie untouched, no telegraph under 0.35 s. Best scores are kept per mode and
 level. Rules, numbers and what the bots showed: `docs/difficulty.md`. Open: a human playtest of both modes (bots aim better than a
 thumb in a small box with no aim assist, so people will do worse), and whether the multipliers want another pass after that.
 
@@ -49,10 +49,10 @@ Known and unmeasured:
   and medium cost about the same as each other there and low is cheaper; it says nothing about an A15 GPU. The level
   is about 118k triangles and a full robot roster is up to about 150k if all were in view. If phones struggle, trim the
   robots first (the models agent offered to), then the level.
-- **The drinking animations and the Naebun spin** have not been reviewed frame by frame in screenshots by the owner.
+- **The drinking animations and the Freddie spin** have not been reviewed frame by frame in screenshots by the owner.
 - **Blender** now makes the five drink models (`scripts/blender/drinks.py` writes `src/drink-meshes.js`). Geometry and
   baked vertex colour only. Texture work has not started and needs the owner's go-ahead, plus a decision on whether
-  image files may enter a repo that is procedural-only today. Robots, weapons, Naebun and the level are still
+  image files may enter a repo that is procedural-only today. Robots, weapons, Freddie and the level are still
   procedural code, not Blender.
 
 ## Not verified: needs a human playing on a phone
@@ -98,10 +98,10 @@ shoot.
 | # | Robot | Camp | Idea |
 | --- | --- | --- | --- |
 | 1 | Shielded Fizzbang | Melee | **Built, in level 2.** Carries a vending-machine door as a shield. Shots from the front do almost nothing, so the player flanks it, shoots it from behind, or uses the launcher or shotgun up close |
-| 2 | Fizzbang Shaken | Melee, exploder | **Built, placed** (level 1 dancefloor; level 2 Cask Cellar). A can on spring legs that rattles faster as it nears, primes with a red blast ring on the floor, then bursts when it dies, touches Naebun or its fuse ends. The blast hurts Naebun and every robot in 3.2 m and sets off neighbouring Shakens in a ripple, so shooting it close is a mistake |
-| 3 | Bampot Longshot | Ranged, sniper | **Built, placed** (level 1 dancefloor; level 2 Plague Cellar). A tall green bottle in a flat cap with a rifle. A red laser line tracks Naebun for 1.1 s, locks white-hot for 0.55 s, then one 38-damage hitscan shot along the locked line. Walls and pillars stop it, so cover matters; a sidestep after the lock beats it |
-| 4 | Bampot Nurse | Support | **Built, placed** (level 1 bar; level 2 Long Vault). An apothecary bottle with a syringe and a lantern. Never attacks. Revives a dead robot of her own area (not bosses, Shakens or Nurses; once each) 3.6 s after starting, within 6 m and in sight, with a visible beam, unless she is killed first. Keeps away from Naebun at 1.7 m/s. Makes kill order matter |
-| 5 | Vending Mimic | Melee, dormant | **Built, placed** (level 1 cloakroom; level 2 Mary King's Close). A clean teal drinks machine that unfolds into a robot when Naebun comes within 3.4 m in sight, or when it is shot. Hit like any robot while disguised, counts for its area, ignores noise. It is in the level from the start, so nothing appears from nowhere |
+| 2 | Fizzbang Shaken | Melee, exploder | **Built, placed** (level 1 dancefloor; level 2 Cask Cellar). A can on spring legs that rattles faster as it nears, primes with a red blast ring on the floor, then bursts when it dies, touches Freddie or its fuse ends. The blast hurts Freddie and every robot in 3.2 m and sets off neighbouring Shakens in a ripple, so shooting it close is a mistake |
+| 3 | Bampot Longshot | Ranged, sniper | **Built, placed** (level 1 dancefloor; level 2 Plague Cellar). A tall green bottle in a flat cap with a rifle. A red laser line tracks Freddie for 1.1 s, locks white-hot for 0.55 s, then one 38-damage hitscan shot along the locked line. Walls and pillars stop it, so cover matters; a sidestep after the lock beats it |
+| 4 | Bampot Nurse | Support | **Built, placed** (level 1 bar; level 2 Long Vault). An apothecary bottle with a syringe and a lantern. Never attacks. Revives a dead robot of her own area (not bosses, Shakens or Nurses; once each) 3.6 s after starting, within 6 m and in sight, with a visible beam, unless she is killed first. Keeps away from Freddie at 1.7 m/s. Makes kill order matter |
+| 5 | Vending Mimic | Melee, dormant | **Built, placed** (level 1 cloakroom; level 2 Mary King's Close). A clean teal drinks machine that unfolds into a robot when Freddie comes within 3.4 m in sight, or when it is shot. Hit like any robot while disguised, counts for its area, ignores noise. It is in the level from the start, so nothing appears from nowhere |
 
 Notes: the model, definition, AI, sounds and headless checks (`scripts/harness/enemies-check.mjs`) are done and screenshots of
 each were reviewed (`scripts/harness/enemy-views.mjs`). The placement is in the level data (the map letters `k l u m`) and
