@@ -186,7 +186,7 @@ try {
   await tap(195, 400);
   check(await until("s.mode === 'play'"), 'tap skips the intro and play begins');
   const s0 = await state();
-  check(s0.weapon === 'pistol' && s0.clip === 12 && s0.owned.length === 1, 'Naebun starts with a full Bass Pistol clip and nothing else');
+  check(s0.weapon === 'pistol' && s0.clip === 12 && s0.owned.length === 1, 'Freddie starts with a full Bass Pistol clip and nothing else');
   check(s0.total >= 12 && s0.alive === s0.total, `enemies are pre-placed in the level (${s0.total}) and all alive`);
   // the placement (docs/placement.md): one Mimic, Shaken, Longshot and Nurse in the Cowgate, all asleep, the Mimic disguised
   const placed1 = await page.evaluate(() => {
@@ -212,7 +212,7 @@ try {
   await ptr('pointermove', 1, mx, my - L.moveBox.h * 0.4);
   const walked = await until('Math.hypot(s.player.x - a.x, s.player.z - a.z) > 1.5', { x: s0.x, z: s0.z });
   const s1 = await state();
-  check(walked, `the move box walks Naebun (${Math.hypot(s1.x - s0.x, s1.z - s0.z).toFixed(1)} units)`);
+  check(walked, `the move box walks Freddie (${Math.hypot(s1.x - s0.x, s1.z - s0.z).toFixed(1)} units)`);
   await ptr('pointerup', 1, mx, my - L.moveBox.h * 0.4);
   const yaw0 = (await state()).yaw;
   await ptr('pointerdown', 2, lx, ly);
@@ -320,7 +320,7 @@ try {
       if (!w.isSolidAt(x, z) && w.los(x, z, e.x, e.z)) { g.testHook('teleport', { x, z, yaw: e.yaw + Math.PI }); break; }
     }
   });
-  check(await until("s.projectiles.some((p) => p.owner === 'enemy')", null, 30000), 'a Bampot and Nephew bot throws bottles when it sees Naebun');
+  check(await until("s.projectiles.some((p) => p.owner === 'enemy')", null, 30000), 'a Bampot and Nephew bot throws bottles when it sees Freddie');
   await shot('bottles');
 
   // the placed arsenal (docs/placement.md): a new weapon, an upgrade and a record, picked up by walking onto them
@@ -422,7 +422,7 @@ try {
     return { id: w.id, level: w.level, total: S.enemies.length, kinds: [...new Set(S.enemies.map((e) => e.kind))].sort(), weapons: S.pickups.filter((p) => p.def.kind === 'weapon').map((p) => p.def.item), areas: S.areas.map((a) => a.def.id) };
   });
   check(v.id === 'vaults' && v.level === 2, 'the world is now the Vaults');
-  check(v0.weapon === 'pistol' && v0.owned.length === 1 && v0.health === v0.maxHealth, 'Naebun starts level 2 with the pistol only and full health');
+  check(v0.weapon === 'pistol' && v0.owned.length === 1 && v0.health === v0.maxHealth, 'Freddie starts level 2 with the pistol only and full health');
   check(v0.difficulty === 'hard' && (await hps('tourguide'))[0] === hp(360, 'hard'), `the run stays Hard on level 2 (the Tour Guide has ${(await hps('tourguide'))[0]} hp, 360 x ${DIFFICULTY.hard.health})`);
   check(v.kinds.includes('shielded') && v.kinds.includes('tourguide') && v.kinds.includes('fizzbang') && v.kinds.includes('bampot'), `level 2 has its robots (${v.kinds.join(', ')})`);
   check(v.weapons.includes('vinyl') && v.weapons.includes('launcher'), `the Vinyl Disc and the launcher lie on the floor (${v.weapons.join(', ')})`);
@@ -545,7 +545,7 @@ try {
   const [llx, lly] = center(LL.lookBox);
   await ptr('pointerdown', 1, lmx, lmy);
   await ptr('pointermove', 1, lmx, lmy - LL.moveBox.h * 0.4);
-  check(await until('Math.hypot(s.player.x - a.x, s.player.z - a.z) > 1.5', { x: l0.x, z: l0.z }), 'landscape: the move box walks Naebun');
+  check(await until('Math.hypot(s.player.x - a.x, s.player.z - a.z) > 1.5', { x: l0.x, z: l0.z }), 'landscape: the move box walks Freddie');
   await ptr('pointerup', 1, lmx, lmy - LL.moveBox.h * 0.4);
   const ly0 = (await state()).yaw;
   const lshots = (await state()).shots;

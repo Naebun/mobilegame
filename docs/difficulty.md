@@ -5,7 +5,7 @@ sim bots, and nobody has played either harder mode yet.
 
 ## What the modes are
 Hard and Extra Hard are multipliers on top of the normal-mode numbers. They change robots and nothing else: the maps, the
-pickups, Naebun's weapons, health, drinks, stun durations and the score values are the same in every mode. Extra Hard is bigger
+pickups, Freddie's weapons, health, drinks, stun durations and the score values are the same in every mode. Extra Hard is bigger
 numbers only, not a different game.
 
 The mode is picked once, on the difficulty screen (NEW GAME, then the difficulty screen, then the controls screen, then START
@@ -17,7 +17,7 @@ In `src/data.js`, `DIFFICULTY`, one block appended at the end of the file.
 
 | | NORMAL | HARD | EXTRA HARD |
 | --- | --- | --- | --- |
-| Robot damage to Naebun | 1x | 1.35x | 1.75x |
+| Robot damage to Freddie | 1x | 1.35x | 1.75x |
 | Robot health | 1x | 1.2x | 1.35x |
 | Robot move speed | 1x | 1.1x | 1.15x |
 | Wind-up (telegraph) length | 1x | 0.9x (10 percent quicker) | 0.85x (15 percent quicker) |
@@ -38,22 +38,22 @@ What the multipliers touch, per number:
 
 | Multiplier | Numbers it scales (every robot kind that has them) |
 | --- | --- |
-| damage | `damage` (melee swing, bottle, Longshot shot), the Tour Guide's `slam.damage`, the Shaken's `burst.player` (the blast on Naebun) |
+| damage | `damage` (melee swing, bottle, Longshot shot), the Tour Guide's `slam.damage`, the Shaken's `burst.player` (the blast on Freddie) |
 | health | `hp`, rounded to a whole number |
 | speed | `speed`, and the Shaken's lunge `prime.speed` |
 | wind-up | `windup` (melee), `aim` (a Bampot's aim), `slam.windup`, the Longshot's `charge.track` and `charge.lock`, the Shaken's `prime.fuse`, the Mimic's `dormant.unfold` |
 
 What it leaves alone, on purpose:
-- `burst.robots`, the Shaken's blast on other robots. It is damage to robots, not to Naebun.
+- `burst.robots`, the Shaken's blast on other robots. It is damage to robots, not to Freddie.
 - Projectile speed (`projSpeed`), reach, swing length, cooldowns and shot intervals, ranges, wake ranges, the shield, the turn rate, the
   enrage multipliers (the Tour Guide's enrage speed factor multiplies the already scaled speed), the Nurse's revive time and share.
   The brief was damage, health, speed and wind-up. Cooldowns and shot intervals are a fifth lever if Extra Hard turns out too soft.
 - Score values (a harder robot is worth the same).
-- Naebun: weapons, damage, clips, health, drinks, stun durations and the Last Orders laser.
+- Freddie: weapons, damage, clips, health, drinks, stun durations and the Last Orders laser.
 
 ## The telegraph floor
 `TELEGRAPH_FLOOR = 0.35` seconds. No warning is shortened below it, and a warning that is already shorter is left as it was. The
-formula is `max(secs x k, min(secs, 0.35))`. It is the time Naebun gets to see a swing, a lock or a fuse and step out. With the
+formula is `max(secs x k, min(secs, 0.35))`. It is the time Freddie gets to see a swing, a lock or a fuse and step out. With the
 current table nothing reaches the floor (the shortest scaled warning is the Tour Guide's aim at 0.42 s in Extra Hard, then the Fizzbang
 windup, the Bampot's aim and the Longshot's lock at 0.47 s), so it is a guard for future tuning: `combat-check` pushes a x0.1 table through `defFor` and checks
 every warning on every kind stays at the floor.
@@ -72,8 +72,8 @@ every warning on every kind stays at the floor.
 | Mimic unfold | 0.90 | 0.81 | 0.77 |
 
 ## Debug mode
-Unchanged and independent. Debug gives Naebun 2x fire rate, damage and health and does nothing to robots, so debug on Hard is
-Hard robots against a double-strength Naebun. Debug runs still write neither a best score nor the saved mode (`difficulty-check`
+Unchanged and independent. Debug gives Freddie 2x fire rate, damage and health and does nothing to robots, so debug on Hard is
+Hard robots against a double-strength Freddie. Debug runs still write neither a best score nor the saved mode (`difficulty-check`
 asserts the cookie and local storage are byte-for-byte unchanged by a debug run on Extra Hard). Never balance against it.
 
 ## The screen
@@ -95,7 +95,7 @@ empty modes out; a fully filled one (three modes, two levels, all ten records) i
 ## Tests
 - `node scripts/harness/combat-check.mjs`: `defFor` for every kind and mode, the floor, and the running game: each robot kind's
   health, melee and slam damage and wind-up, bottle, Longshot and Shaken damage, the aim and lock times, walking speed, the Nurse's
-  revive health, Naebun unscaled, debug stacking. Normal is asserted identical to `ENEMY_DEFS`.
+  revive health, Freddie unscaled, debug stacking. Normal is asserted identical to `ENEMY_DEFS`.
 - `node scripts/harness/difficulty-check.mjs`: the save format (old saves, per mode bests, bad data, cookie size), the flow, the
   keyboard, CONTINUE in the saved mode, debug runs writing nothing, and the `?level=2&difficulty=extra` shortcuts.
 - `node scripts/harness/ui-check.mjs`: the difficulty screen at all 12 view sizes.
@@ -104,7 +104,7 @@ empty modes out; a fully filled one (three modes, two levels, all ten records) i
 
 ## Bots
 `node scripts/sim3d.mjs --runs 30 --skill both --level N --difficulty normal|hard|extra`, run on the real game logic. Win percent,
-then the average damage Naebun took per run (it can top 100 because drinks heal), sloppy / casual / good. These are the tuned
+then the average damage Freddie took per run (it can top 100 because drinks heal), sloppy / casual / good. These are the tuned
 table's numbers and the normal-mode baseline from the same code.
 
 **Level 1 (the Cowgate)**

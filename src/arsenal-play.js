@@ -158,7 +158,7 @@ export function createArsenalPlay(host) {
     let sx = p.x + f.x * 0.55 + Math.cos(p.yaw) * 0.22;
     const sy = EYE - 0.32 + f.y * 0.5;
     let sz = p.z + f.z * 0.55 - Math.sin(p.yaw) * 0.22;
-    if (world.raycast(p.x, p.z, sx - p.x, sz - p.z, Math.hypot(sx - p.x, sz - p.z) + 0.1) < Math.hypot(sx - p.x, sz - p.z) + 0.05) { // against a wall: throw from Naebun's feet
+    if (world.raycast(p.x, p.z, sx - p.x, sz - p.z, Math.hypot(sx - p.x, sz - p.z) + 0.1) < Math.hypot(sx - p.x, sz - p.z) + 0.05) { // against a wall: throw from Freddie's feet
       sx = p.x;
       sz = p.z;
     }

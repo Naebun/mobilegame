@@ -16,7 +16,7 @@ trusting it, and refresh it at the end of any substantial piece of work.
 
 ## The project in one paragraph
 
-"Naebun's Last Set": a first-person 3D horror shooter for phone browsers, set in an Edinburgh basement club, dark comedy, light
+"Freddie's Last Set": a first-person 3D horror shooter for phone browsers, set in an Edinburgh basement club, dark comedy, light
 Scottish voice. Three.js r160 vendored in `vendor/`, plain ES modules, no bundler, no backend. Repo `/home/user/mobilegame`,
 GitHub `Naebun/mobilegame`, deployed from `main` to GitHub Pages. Two levels exist (the Cowgate, the Vaults). Use they/them for
 anyone whose pronouns have not been stated, the owner included.
@@ -36,8 +36,8 @@ anyone whose pronouns have not been stated, the owner included.
   robots, level 2 has 27.
 - Hard and Extra Hard: a difficulty screen after NEW GAME, a `DIFFICULTY` table in `src/data.js` (Hard 1.35 damage, 1.2 health,
   1.1 speed, 0.9 wind-up; Extra Hard 1.75, 1.35, 1.15, 0.85), bests kept per mode (`docs/difficulty.md`).
-- The Reverb Launcher hurts Naebun when it bursts close: 40 at the centre falling to 30% at 3 m, cover blocks it, the Guard drink
-  soaks it, and the blast shoves Naebun about 3 m at point blank (`selfRadius`, `selfDamage`, `selfFloor`, `selfPush` on the
+- The Reverb Launcher hurts Freddie when it bursts close: 40 at the centre falling to 30% at 3 m, cover blocks it, the Guard drink
+  soaks it, and the blast shoves Freddie about 3 m at point blank (`selfRadius`, `selfDamage`, `selfFloor`, `selfPush` on the
   launcher in `src/data.js`, `PLAYER.pushDecay`). The owner chose 40 and asked for the push-back as a joke. Bot sim, level 2 Normal
   (30 runs, sloppy / casual / good): 43 / 90 / 97 before, 40 / 90 / 93 after the push; level 1 100 / 100 / 97 at worst. The bots
   do not avoid their own blasts, so a careful person should lose less.
@@ -112,7 +112,7 @@ tidy-ups). Nothing below is started.
 | # | Task | Why |
 | --- | --- | --- |
 | A | Decide the Feedback Beam | See the finding above. Retune, move or drop it, or wait for the playtest |
-| B | Re-tune Hard and Extra Hard | The multipliers were tuned before placement and before direct selection. Level 2 Hard is a wall for the sloppy bot and Extra Hard is a wall for all but the good bot. The Longshot's shot is 67 on Extra Hard, two thirds of Naebun's health. Re-run all three modes on both levels, normal mode only for the base numbers; best done after A |
+| B | Re-tune Hard and Extra Hard | The multipliers were tuned before placement and before direct selection. Level 2 Hard is a wall for the sloppy bot and Extra Hard is a wall for all but the good bot. The Longshot's shot is 67 on Extra Hard, two thirds of Freddie's health. Re-run all three modes on both levels, normal mode only for the base numbers; best done after A |
 | C | Stop drawing robots and pickups that cannot be seen | A frame draws 150k to 330k triangles on high (up to 276 draw calls) because things behind walls inside the view cone are still drawn. The playtest agent's cause is a guess. Measure with `?perf` first |
 | D | Light the Vaults better rather than add texture | The ceilings and walls barely show in the dark. A few more wall torches or brighter pools near them would help the baked work show. Wait for the owner's reaction to the darkening |
 | E | Two-layout floor boards | The boards' 1.6 m repeat shows on the dance floor and in the bar |
@@ -147,6 +147,8 @@ tidy-ups). Nothing below is started.
 
 ## Decisions made so far
 
+- The player character and the game are Freddie ("Freddie's Last Set"). PR #8 renamed them to Naebun; the owner asked for the name
+  back on 3 December 2026. Naebun stays only as the GitHub account and the Pages address (`naebun.github.io`).
 - PC mode is the default, mobile mode is picked automatically on a phone or tablet, the Settings page overrides it.
 - The torch is mounted on the gun, fitted by hand at the start of level 2, already fitted on every other gun. Only 2 or 3 of the 10
   levels are dark.

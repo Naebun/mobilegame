@@ -17,13 +17,13 @@ Not a dark level. Level 2 is the first torch level, and the torch is meant for 2
 
 ## Story and flow
 
-Level 2 ends on NEXT LEVEL, as level 1 does. A Cheryl voicemail plays, then the level 3 intro card, then play. Naebun
+Level 2 ends on NEXT LEVEL, as level 1 does. A Cheryl voicemail plays, then the level 3 intro card, then play. Freddie
 starts with the pistol only and full health, the same as the other levels (weapons do not carry over; the saved torch
 state does).
 
 Placeholder copy, in the same tone as the others:
 
-- Cheryl: "Naebun, I have found you a pub with a stage. Several pubs, actually. They are all connected, and I would not
+- Cheryl: "Freddie, I have found you a pub with a stage. Several pubs, actually. They are all connected, and I would not
   say they are all friendly."
 - Intro line: "Last orders was an hour ago. Nobody told the robots."
 - Recall notice for the walls: "KEG 12 HAS BEEN RECLASSIFIED AS A WEAPON. THE LANDLORD HAS BEEN ASKED TO STOP."
@@ -51,7 +51,7 @@ robots is not the same as harder as it was in the dark; we expect the Turbo and 
 ## New things
 
 **Fizzbang Turbo** (melee, Dr Fizzbang camp). A can with a stripe and a wind-up key. It walks, stops, rattles for 0.7 s
-with a dust trail and a floor mark along its line, then charges in a straight line at 9 m/s. A charge that hits Naebun
+with a dust trail and a floor mark along its line, then charges in a straight line at 9 m/s. A charge that hits Freddie
 does 18. A charge that misses and hits a wall or pillar stuns it for 1.8 s and it takes 1.5 times damage while stunned.
 Charge, then a 3 s cooldown. It does not turn mid-charge, so a sidestep or a doorway beats it, and a shotgun point-blank
 as it arrives is still a good answer. Starting numbers: 55 hp, walking speed 2.8. The Nurse does not revive it
@@ -59,7 +59,7 @@ as it arrives is still a good answer. Starting numbers: 55 hp, walking speed 2.8
 
 **The Landlord** (boss, Dr Fizzbang camp, so melee, plus the barrels as his one ranged tool). 420 hp to start. He lifts a
 barrel and rolls it down a marked lane (the lane glows on the floor for 0.8 s before the barrel leaves). A barrel does 20
-to Naebun and bursts on walls, pillars and the horseshoe bar. Shooting a rolling barrel bursts it early. A barrel that
+to Freddie and bursts on walls, pillars and the horseshoe bar. Shooting a rolling barrel bursts it early. A barrel that
 bursts near the Landlord hurts him, so aiming at barrels is the intended skill. He swings a bar towel at anyone inside 2.4
 m. Below half health he enrages: two barrels at a time, shorter gaps, 20 percent faster, and a Turbo arrives once.
 Weakness to be tuned in play: that a barrel burst is worth more than a bullet. We do not know yet whether the lanes read

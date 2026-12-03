@@ -6,8 +6,8 @@ have not had a human play this level, and nothing here has been seen on a real p
 
 ## Story and flow
 
-Level 1 ends on NEXT LEVEL. A voicemail card from Cheryl (Naebun's agent) plays, then the level 2 intro, then play.
-Naebun starts level 2 with the pistol only and full health, same as level 1. There is no save data, and no carry-over of
+Level 1 ends on NEXT LEVEL. A voicemail card from Cheryl (Freddie's agent) plays, then the level 2 intro, then play.
+Freddie starts level 2 with the pistol only and full health, same as level 1. There is no save data, and no carry-over of
 weapons. Best scores are kept per level (`mobilegame.fps.best` for level 1, `mobilegame.fps.best.2` for level 2). Debug
 runs still never write a best score.
 
@@ -56,7 +56,7 @@ linear light before the sRGB conversion, so the old 0.006, 0.012, 0.022 lifted b
 the navy haze; it is now close to zero. The hemisphere light is 0.08, the camera fill 0.04 and the exposure 1.25. The low tier skips
 the grade stage, which is why it was always darker, the fog is near and black, and the world's four
 point lights are braziers and lamps. Wall torches light pools through the baked light (no extra lights). The level is dark enough that the gun torch is needed:
-at the start Naebun fits a torch to the pistol by hand (a short animation; the pistol cannot fire until it is on), and from then
+at the start Freddie fits a torch to the pistol by hand (a short animation; the pistol cannot fire until it is on), and from then
 on the torch is a spotlight and a visible beam placed on the torch lens, so it points where the gun points, including through
 the reload dip and the recoil. Every other gun already has a torch fitted. There is no light on the camera in this level apart
 from a tiny fill (`fill` in `src/levels/vaults.js`); the torch settings are `torch` there and `dark: true` marks the level.

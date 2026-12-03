@@ -1,6 +1,6 @@
 // Screenshots the four prepared enemies in the real game (full render pipeline, HUD, torch), added with testHook('spawn'):
 //   OUT=<dir> [ONLY=name,name] [W=390 H=844] [Q=medium] [TORCH=0] node scripts/harness/enemy-views.mjs
-// Each scene teleports Naebun to a straight stretch of floor, spawns what it needs, puts it in a state and HOLDS it there
+// Each scene teleports Freddie to a straight stretch of floor, spawns what it needs, puts it in a state and HOLDS it there
 // (an interval keeps the state's timer where it is) so the frame is the same every run. Level 2 is dark; some scenes run on
 // level 1 (lit). None of this is used by any level.
 import { chromium } from 'playwright';

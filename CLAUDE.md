@@ -1,4 +1,4 @@
-# Naebun's Last Set
+# Freddie's Last Set
 
 ## Standing rule: levels
 Levels 1 (the Cowgate) and 2 (the Vaults) exist. Level 2 was built with the owner's explicit permission. **Never build
@@ -14,11 +14,11 @@ Two levels so far. Read `README.md` for the layout and `docs/fps-design.md` for 
 - **Drinks and weapons are always modelled in Blender**, every one of them, new ones included (the generated data modules
   `src/drink-meshes.js`, `src/weapon-meshes.js` and the script that writes them; never procedural code). That covers weapon
   torches, upgrade pickups and the like. Robots and level dressing may stay procedural or use the prop kit.
-- The player character is called Naebun, and the game is "Naebun's Last Set".
+- The player character is called Freddie, and the game is "Freddie's Last Set".
 - **Control modes:** PC mode (the default: mouse look, the grey touch boxes hidden) and mobile mode (the grey boxes). A
   mobile browser switches to mobile mode on its own at start-up unless the player has chosen on the Settings page.
 - **The torch** is mounted on the gun, with a beam that follows where the gun points (not a light on the camera). Only a few
-  levels are dark enough to need it (level 2 now, 2 or 3 of the 10 in all); Naebun fits the pistol's torch at the start of
+  levels are dark enough to need it (level 2 now, 2 or 3 of the 10 in all); Freddie fits the pistol's torch at the start of
   the first dark level, and every other gun already has one fitted.
 - **Prepared objects:** the roadmap's enemies, weapons, upgrades and collectibles may be built and tested ahead of time, but
   they stay unplaced until the owner says to put them in a level. The owner has said so for levels 1 and 2: the four newer
@@ -39,7 +39,7 @@ Two levels so far. Read `README.md` for the layout and `docs/fps-design.md` for 
 - The five drink meshes are modelled in Blender (`scripts/blender/drinks.py`) and generated into `src/drink-meshes.js`,
   which `models.js` decodes. That file is data, not hand-written: change the script and rerun it, never edit the output.
   Geometry and vertex colour only: drinks and the other models carry no image files.
-- The five weapons and Naebun's hands and forearms are modelled in Blender too (`scripts/blender/weapons.py` generates
+- The five weapons and Freddie's hands and forearms are modelled in Blender too (`scripts/blender/weapons.py` generates
   `src/weapon-meshes.js`; same rules: change the script, never the output). The procedural `WEAPON_PARTS` in `models.js` stay as
   the fallback.
 - Level props (barrels, casks, columns, speakers, bar, booths, tombs, carts and more) are modelled in Blender too
@@ -69,11 +69,11 @@ Two levels so far. Read `README.md` for the layout and `docs/fps-design.md` for 
 - NEW GAME goes to the difficulty screen first (NORMAL, HARD, EXTRA HARD), then the controls screen; only START GAME begins the run.
 
 ## Balance rule
-Debug mode (home-screen toggle, `DEBUG_MULT` in `game3d.js`) gives Naebun 2x fire rate, 2x damage and 2x health.
+Debug mode (home-screen toggle, `DEBUG_MULT` in `game3d.js`) gives Freddie 2x fire rate, 2x damage and 2x health.
 **Never balance against it.** All tuning is for normal mode. Debug runs must not write the best score or the saved difficulty.
 
 **Difficulty:** Hard and Extra Hard are multipliers on top of normal, in one `DIFFICULTY` table in `src/data.js` (robot damage, health,
-speed and wind-up; applied once when a robot spawns, by `defFor`). Same maps, same pickups, nothing about Naebun changes, no warning
+speed and wind-up; applied once when a robot spawns, by `defFor`). Same maps, same pickups, nothing about Freddie changes, no warning
 shorter than `TELEGRAPH_FLOOR`. The mode is picked once per run, saved, and never changed mid-run; best scores are kept per mode.
 The balance rule stands: tune the base numbers for normal mode, the table for the two harder modes, and never against debug.
 See `docs/difficulty.md`.

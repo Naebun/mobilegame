@@ -232,7 +232,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
   kill(S, e);
   S.enemies.length = 0;
 
-  // it comes at Naebun, primes with a telegraph, and bursts on touching: damage from the falloff, once
+  // it comes at Freddie, primes with a telegraph, and bursts on touching: damage from the falloff, once
   {
     const s = fresh();
     const sh = spawn(s.S, 'shaken', lane.x0, lane.z, -Math.PI / 2, '_t');
@@ -251,7 +251,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     const lost = 1000 - hp();
     const touch = sh.r + PLAYER_R + 0.1;
     const lo = Math.round(b.player * (1 - (1 - b.floor) * (touch + 0.45) / b.radius));
-    ok(lost >= lo && lost <= b.player, `a burst on touching hurts Naebun ${lost} (between ${lo} and ${b.player})`);
+    ok(lost >= lo && lost <= b.player, `a burst on touching hurts Freddie ${lost} (between ${lo} and ${b.player})`);
     void t0;
     // and only once: nothing more happens
     const h1 = hp();
@@ -259,7 +259,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     ok(hp() === h1 && s.S.kills === 1, 'a burst is a one-off (no second blast, no second kill)');
   }
 
-  // the blast: Naebun's damage by distance, zero outside the radius
+  // the blast: Freddie's damage by distance, zero outside the radius
   const blastAt = (dist) => {
     const s = fresh();
     const sh = spawn(s.S, 'shaken', lane.x0, lane.z, 0, '_t');
@@ -270,9 +270,9 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
   };
   for (const d of [0.8, 1.6, 2.4, 3.0, 3.15]) {
     const want = Math.round(b.player * (1 - (1 - b.floor) * (d / b.radius)));
-    ok(blastAt(d) === want, `blast at ${d} m hurts Naebun ${want} (got ${blastAt(d)})`);
+    ok(blastAt(d) === want, `blast at ${d} m hurts Freddie ${want} (got ${blastAt(d)})`);
   }
-  ok(blastAt(3.3) === 0 && blastAt(5) === 0, `shot from outside ${b.radius} m (3.3 m, 5 m): no damage to Naebun`);
+  ok(blastAt(3.3) === 0 && blastAt(5) === 0, `shot from outside ${b.radius} m (3.3 m, 5 m): no damage to Freddie`);
   ok(blastAt(0.8) > blastAt(1.6) && blastAt(1.6) > blastAt(3.0), 'the blast hurts less with distance');
 
   // other robots in the blast lose health by distance, and none outside it
@@ -322,7 +322,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     ok(times.m !== undefined && Math.abs(times.m - fuse) < 0.08, `the second goes off after its short fuse (${(times.m || 0).toFixed(2)} s, expected ${fuse.toFixed(2)})`);
     ok(times.c !== undefined && times.c > times.m, `then the third (${(times.c || 0).toFixed(2)} s), so a row ripples`);
     ok(s.S.kills === 3 && [a, m, c].every((x) => x.dead && x.burstDone), 'all three are dead, once each');
-    ok(hp() === 1000, 'Naebun, 18 m off, is unhurt by the whole chain');
+    ok(hp() === 1000, 'Freddie, 18 m off, is unhurt by the whole chain');
   }
   // a neighbour that dies in the blast goes off a moment later, not on the same frame
   {
@@ -364,7 +364,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     hit(s.S, sh, WEAPONS.pistol.damage, lane.x0 + 12, lane.z);
     ok(!sh.dead && sh.hp === def.hp - WEAPONS.pistol.damage, 'one pistol shot does not kill it (30 hp)');
     hit(s.S, sh, WEAPONS.pistol.damage, lane.x0 + 12, lane.z);
-    ok(sh.dead && sh.burstDone, 'the second does, and it bursts (12 m from Naebun, so harmlessly)');
+    ok(sh.dead && sh.burstDone, 'the second does, and it bursts (12 m from Freddie, so harmlessly)');
     ok(hp() === 1000, 'shooting it from range costs nothing');
   }
 }
@@ -417,7 +417,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
   ok(edgeIn.lost === def.damage, 'just inside the line width (0.4 m off): still hit');
   const edgeOut = duel((s, ls) => { s.S.player.z += def.shot.halfWidth + 0.1; });
   ok(edgeOut.lost === 0, 'just outside the line width (0.6 m off): missed');
-  // the line follows a moving Naebun but only so fast: a strafe at running speed from the very start still gets hit if it stops at the lock
+  // the line follows a moving Freddie but only so fast: a strafe at running speed from the very start still gets hit if it stops at the lock
   const strafe = (() => {
     const s = fresh();
     const ls = spawn(s.S, 'longshot', lane.x0, lane.z, -Math.PI / 2, '_t');
@@ -493,21 +493,21 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     ok(atLock && atLock.perp < 0.03 && atLock.angle < 0.002, `laser: the drawn line is the shot line (${atLock ? (atLock.perp * 1000).toFixed(1) : '-'} mm off it, ${atLock ? (atLock.angle * 1000).toFixed(2) : '-'} mrad apart)`);
     ok(atLock && atLock.near < 0.25 && atLock.w <= 0.06, `laser: aimed at the camera it is thin and dim (near ${atLock ? atLock.near.toFixed(2) : '-'}, glow ${atLock ? atLock.w.toFixed(3) : '-'} m wide)`);
     ok(peak <= 2.3, `laser: no frame of a real charge goes over HDR 2.3 (${peak.toFixed(2)})`);
-    // and it is full strength when it points somewhere else: Naebun well to one side of the line
+    // and it is full strength when it points somewhere else: Freddie well to one side of the line
     const s3 = fresh();
     const l3 = spawn(s3.S, 'longshot', lane.x0, lane.z, -Math.PI / 2, '_t');
     place(lane.x0 + 14, lane.z, Math.PI / 2);
     wake(l3);
     run(8, () => { if (l3.locked) { s3.S.player.z += 6; return false; } return true; });
     run(0.1);
-    ok(l3.state === 'charge' && l3.robot.laserOn && l3.robot.laserNear > 0.99, `laser: full strength when Naebun is 6 m off the line (near ${l3.robot.laserNear.toFixed(2)})`);
+    ok(l3.state === 'charge' && l3.robot.laserOn && l3.robot.laserNear > 0.99, `laser: full strength when Freddie is 6 m off the line (near ${l3.robot.laserNear.toFixed(2)})`);
   }
 
   // it cannot swing faster than charge.turn
   {
     const s = fresh();
     const ls = spawn(s.S, 'longshot', lane.x0 + 10, lane.z, -Math.PI / 2, '_t'); // faces east, away from the west
-    place(lane.x0 + 4, lane.z, Math.PI / 2); // Naebun is west of it, behind it
+    place(lane.x0 + 4, lane.z, Math.PI / 2); // Freddie is west of it, behind it
     ls.yaw = -Math.PI / 2;
     wake(ls);
     ls.state = 'charge';
@@ -525,14 +525,14 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
   const low = findBlock(W, false);
   ok(pillar !== null, 'found a full-height pillar to test cover with');
   if (pillar) {
-    // a locked line through the pillar: Naebun stands behind it
+    // a locked line through the pillar: Freddie stands behind it
     const throughPillar = (stand) => {
       const s = fresh();
       const ls = spawn(s.S, 'longshot', pillar.x - 6, pillar.z, -Math.PI / 2, '_t');
       place(stand, pillar.z, Math.PI / 2);
       wake(ls);
       ls.state = 'charge';
-      ls.stateT = C.track; // already tracked: the next frame locks, with the line pointing at where Naebun is
+      ls.stateT = C.track; // already tracked: the next frame locks, with the line pointing at where Freddie is
       ls.locked = false;
       ls.aimPitch = Math.atan2(def.shot.aimY - 1.5, Math.abs(stand - ls.x));
       ls.yaw = -Math.PI / 2;
@@ -545,7 +545,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     };
     const behind = throughPillar(pillar.x + 5);
     const clear = throughPillar(pillar.x - 2.5);
-    ok(behind.fired && behind.lost === 0, `Naebun behind a pillar on the line is not hit (fired ${behind.fired}, lost ${behind.lost})`);
+    ok(behind.fired && behind.lost === 0, `Freddie behind a pillar on the line is not hit (fired ${behind.fired}, lost ${behind.lost})`);
     ok(clear.fired && clear.lost === def.damage, 'the same line with nothing in the way hits');
     // and it cannot start a charge without a line of sight, and gives up if it loses it while tracking
     const s = fresh();
@@ -613,7 +613,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     place(lane.x0 + 22, lane.z, Math.PI / 2); // far away (the Nurse only flees inside ${flee.from} m)
     wake(n);
     wake(f);
-    f.cool = 99; // the Fizzbang does not go for Naebun during these tests
+    f.cool = 99; // the Fizzbang does not go for Freddie during these tests
     return { ...s, n, f };
   };
 
@@ -716,7 +716,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     ok(hp() === 1000, 'standing next to a Nurse for 10 s costs nothing');
     ok(!def.damage && !def.ranged && !def.reach, 'no attack numbers at all in her definition');
   }
-  // she keeps away from Naebun, slowly
+  // she keeps away from Freddie, slowly
   {
     const s = fresh();
     const n = spawn(s.S, 'nurse', lane.x0 + 12, lane.z, -Math.PI / 2, 'longvault');
@@ -731,8 +731,8 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     });
     const speed = moved / t;
     const d1 = Math.hypot(n.x - s.S.player.x, n.z - s.S.player.z);
-    ok(d1 > d0 + 2, `she backs away from Naebun (${d0.toFixed(1)} m to ${d1.toFixed(1)} m in 3 s)`);
-    ok(speed > def.speed * 0.8 && speed <= def.speed * 1.02, `at her own slow speed, ${speed.toFixed(2)} m/s (${def.speed}), well under Naebun's 4.4`);
+    ok(d1 > d0 + 2, `she backs away from Freddie (${d0.toFixed(1)} m to ${d1.toFixed(1)} m in 3 s)`);
+    ok(speed > def.speed * 0.8 && speed <= def.speed * 1.02, `at her own slow speed, ${speed.toFixed(2)} m/s (${def.speed}), well under Freddie's 4.4`);
   }
 }
 
@@ -849,7 +849,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     ok(m.state === 'idle' && m.fixed && near(m.h, D.h, 1e-9) && near(m.headY, D.headY, 1e-9), 'it starts dormant: idle, immovable, a machine tall');
     ok(m.robot.height > m.h && m.robot.dormantHeight === D.h, 'the awake robot is taller than the machine');
     run(5);
-    ok(m.state === 'idle', 'dormant for 5 s with Naebun 8 m off in plain sight');
+    ok(m.state === 'idle', 'dormant for 5 s with Freddie 8 m off in plain sight');
     ok(areaOf(S, 'longvault').alive === 1 && !areaOf(S, 'longvault').cleared, 'it counts as a robot for its area: alive 1, not clear');
     ok(S.totalEnemies === 1, 'and in the total');
   }
@@ -858,7 +858,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     const { S, m } = setup(8);
     const f = spawn(S, 'fizzbang', lane.x0 + 4, lane.z + 1.2, 0, 'longvault');
     const inp = input();
-    inp.keys.add(' '); // fire the pistol (facing away from the machine): a gunshot wakes idle robots that can see Naebun
+    inp.keys.add(' '); // fire the pistol (facing away from the machine): a gunshot wakes idle robots that can see Freddie
     place(lane.x0 + 8, lane.z, -Math.PI / 2);
     run(1.5, () => { S.player.pitch = 0; }, inp);
     ok(f.state !== 'idle', 'control: a gunshot wakes an ordinary robot');
@@ -874,7 +874,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
       run(0.5);
       return s.m.state !== 'idle';
     };
-    ok(!wakeAt(D.wake + 0.4) && wakeAt(D.wake - 0.4), `it unfolds when Naebun comes inside ${D.wake} m (3.8 m: no, 3.0 m: yes)`);
+    ok(!wakeAt(D.wake + 0.4) && wakeAt(D.wake - 0.4), `it unfolds when Freddie comes inside ${D.wake} m (3.8 m: no, 3.0 m: yes)`);
     const pillar = findBlock(W, true);
     if (pillar) {
       const s = fresh();
@@ -893,7 +893,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     const h1 = m.hp;
     hit(S, m, 20, lane.x0 + 3, lane.z);
     ok(m.hp === h1 - 20, 'it can be hurt while it unfolds');
-    ok(hp() === 1000, 'and cannot hurt Naebun yet');
+    ok(hp() === 1000, 'and cannot hurt Freddie yet');
     run(D.unfold + 0.1);
     ok(m.state !== 'unfold' && m.state !== 'idle', 'unfolded after the unfold time into a chasing robot');
     place(lane.x0 + 1.25, lane.z, Math.PI / 2);
@@ -916,7 +916,7 @@ const ROBOTS = { 1: 21, 2: 27 }; // every robot in the level, the new ones inclu
     const shootAt = (kind, pitch) => {
       const s = fresh();
       const e = spawn(s.S, kind, lane.x0, lane.z, Math.PI / 2, 'longvault');
-      if (kind === 'mimic') e.checkT = 99; // stay disguised for the test (it would unfold if it saw Naebun close)
+      if (kind === 'mimic') e.checkT = 99; // stay disguised for the test (it would unfold if it saw Freddie close)
       place(lane.x0 + 8, lane.z, Math.PI / 2);
       s.S.player.pitch = pitch;
       s.S.player.switchT = 0;

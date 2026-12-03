@@ -21,10 +21,10 @@ export const WEAPONS = {
   launcher: {
     id: 'launcher', name: 'REVERB LAUNCHER', kind: 'projectile', clip: 3, interval: 1.1, reload: 2.4,
     damage: 60, splashRadius: 3.6, splashDamage: 70, speed: 20, knock: 9, kick: 0.07, noise: 24,
-    // The blast hurts Naebun too: `selfDamage` at the centre, falling to `selfFloor` of it at `selfRadius`. Not scaled by the
-    // damage multiplier (that is Naebun's output), and the Guard drink still soaks it.
+    // The blast hurts Freddie too: `selfDamage` at the centre, falling to `selfFloor` of it at `selfRadius`. Not scaled by the
+    // damage multiplier (that is Freddie's output), and the Guard drink still soaks it.
     selfRadius: 3, selfDamage: 40, selfFloor: 0.3,
-    // ...and throws Naebun away from it: `selfPush` m/s at the centre, same falloff, bleeding off at `PLAYER.pushDecay` a second
+    // ...and throws Freddie away from it: `selfPush` m/s at the centre, same falloff, bleeding off at `PLAYER.pushDecay` a second
     // (so about 3 m at point blank). Walls still stop them.
     selfPush: 16,
   },
@@ -74,8 +74,8 @@ ENEMY_DEFS.tourguide = {
 // game3d.js (updateSpecial). Normal-mode numbers only, like everything here.
 // Fizzbang Shaken (Dr Fizzbang camp, so melee only): a can that rattles faster as it nears (`rattle`, in Hz, between `far`
 // and `near` metres), primes inside `prime.range` (a lunge at `prime.speed`, steering at `prime.steer` rad/s) and bursts
-// when the fuse ends, when it touches Naebun (not within the first 0.3 s of priming), or when it dies. The blast does
-// `burst.player` to Naebun and `burst.robots` to every robot inside `burst.radius`, falling to `burst.floor` of that at the
+// when the fuse ends, when it touches Freddie (not within the first 0.3 s of priming), or when it dies. The blast does
+// `burst.player` to Freddie and `burst.robots` to every robot inside `burst.radius`, falling to `burst.floor` of that at the
 // edge. A Shaken caught in a blast primes at once with a fuse of `burst.chain` x (0.5 + distance / radius) seconds.
 ENEMY_DEFS.shaken = {
   name: 'FIZZBANG SHAKEN', ai: 'shaken', hp: 30, speed: 3.6, ranged: false, reach: 1.1, score: 120, wakeRange: 16, noRevive: true,
@@ -84,10 +84,10 @@ ENEMY_DEFS.shaken = {
   burst: { radius: 3.2, player: 32, robots: 45, floor: 0.35, knock: 7, chain: 0.3 },
 };
 // Bampot Longshot (Bampot camp): keeps its distance and snipes. `charge.track` seconds with a red laser line that follows
-// Naebun (swinging no faster than `charge.turn` rad/s), then `charge.lock` seconds with the line frozen and white-hot, then one
-// hitscan shot along that line for `damage` if Naebun is within `shot.halfWidth` of it and nothing solid is in the way.
+// Freddie (swinging no faster than `charge.turn` rad/s), then `charge.lock` seconds with the line frozen and white-hot, then one
+// hitscan shot along that line for `damage` if Freddie is within `shot.halfWidth` of it and nothing solid is in the way.
 // `charge.lose`: how long it tolerates losing sight while tracking before it gives up. `shot.recover`: pause after firing.
-// `shot.warn`: an arc on the HUD (the damage arcs) at the moment of lock, for a Longshot Naebun is not looking at.
+// `shot.warn`: an arc on the HUD (the damage arcs) at the moment of lock, for a Longshot Freddie is not looking at.
 ENEMY_DEFS.longshot = {
   name: 'BAMPOT LONGSHOT', ai: 'longshot', hp: 40, speed: 2.3, ranged: true, damage: 38, score: 250, wakeRange: 30, range: 40,
   keepMin: 12, keepMax: 26, cooldown: [3.0, 4.2],
@@ -97,13 +97,13 @@ ENEMY_DEFS.longshot = {
 // Bampot Nurse (Bampot camp, support): never attacks. Revives a dead robot of its own area (not a boss, not a Shaken, not
 // another Nurse, each robot once) that lies within `revive.range` and in sight, `revive.time` seconds after it starts, to
 // `revive.hp` of its health, if the Nurse is still alive. A body is revivable for `revive.window` seconds. A revive takes
-// the kill (and its score) back, so kills and score stay true. It walks away from Naebun at `speed` when nearer than `flee.from`.
+// the kill (and its score) back, so kills and score stay true. It walks away from Freddie at `speed` when nearer than `flee.from`.
 ENEMY_DEFS.nurse = {
   name: 'BAMPOT NURSE', ai: 'nurse', hp: 40, speed: 1.7, ranged: false, support: true, noRevive: true, score: 200, wakeRange: 16,
   revive: { range: 6, time: 3.6, hp: 0.6, window: 14, rise: 0.9 },
   flee: { from: 9 },
 };
-// Vending Mimic (Dr Fizzbang camp, melee only): a drinks machine until Naebun comes within `dormant.wake` metres in sight, or
+// Vending Mimic (Dr Fizzbang camp, melee only): a drinks machine until Freddie comes within `dormant.wake` metres in sight, or
 // shoots it; then `dormant.unfold` seconds of unfolding (it can be hurt, it cannot attack) and an ordinary melee robot.
 // While dormant it is hit exactly like a robot (same cylinder: radius from the model, `dormant.h` tall, headshots above
 // `dormant.headY`, no armour), counts as a robot for its area, is immovable, and ignores noise and other robots waking.
@@ -121,7 +121,7 @@ export const PLAYER = {
   mouse: 0.0022,
 };
 
-// One entry per level. `hints` is the banner under an area's name when Naebun first steps into it (keyed by area id),
+// One entry per level. `hints` is the banner under an area's name when Freddie first steps into it (keyed by area id),
 // `done*` is the level-complete text, `voicemail` plays before the level starts (Cheryl, the agent), `titleArea` is the
 // area the menu backdrop drifts through.
 export const LEVELS = [
@@ -142,7 +142,7 @@ export const LEVELS = [
     },
     doneTitle: 'CLEARED.',
     doneLine: 'The Cowgate is quiet. Mostly.',
-    doneSub: 'Naebun gets paid in exposure.',
+    doneSub: 'Freddie gets paid in exposure.',
     voicemail: null,
   },
   {
@@ -166,7 +166,7 @@ export const LEVELS = [
     voicemail: {
       from: 'CHERYL (AGENT)',
       lines: [
-        'Naebun, good news. The venue is paying in cash.',
+        'Freddie, good news. The venue is paying in cash.',
         'Bad news, the cash is also a robot.',
         'Your bag went down into the Vaults under South Bridge. I have booked you on the 3am tour. Group rate.',
         'Do not shake anything.',
@@ -181,7 +181,7 @@ export const AREA_HINTS = LEVELS[0].hints;
 export const DEATH_LINES = [
   'Reviewed: one star. "Robotic, and not in a good way."',
   'Not the first DJ to get booed off in Edinburgh.',
-  'Last orders, Naebun.',
+  'Last orders, Freddie.',
   'You have had worse Fringe gigs.',
   'The robots were not feeling it.',
   'Turns out the warranty does not cover you.',
@@ -203,8 +203,8 @@ export const DRINKS = {
   },
 };
 // The super power-up. Drinking it (the usual animation) is followed by a spin on the spot with a huge laser that
-// wipes out every robot around Naebun. It does not stop time. Rules: never in a boss room, never hurts a boss, and is
-// refused while a boss is awake. Naebun cannot move or fire during the spin and cannot be hurt.
+// wipes out every robot around Freddie. It does not stop time. Rules: never in a boss room, never hurts a boss, and is
+// refused while a boss is awake. Freddie cannot move or fire during the spin and cannot be hurt.
 DRINKS.lastorders = {
   id: 'lastorders', name: 'LAST ORDERS', super: true, duration: 2.2, line: 'Time, gentlemen, please.',
   laser: { seconds: 3.4, charge: 0.45, tail: 0.3, turns: 2, radius: 26, width: 0.9 },
@@ -213,7 +213,7 @@ export const DRINK_ORDER = ['dram', 'orange', 'heavy', 'energy', 'lastorders'];
 
 // ---------------------------------------------------------------------------------------------
 // The prepared arsenal (docs/arsenal.md). Built and tested ahead of the levels, now placed in levels 1 and 2 (docs/placement.md).
-// `prepared: true` keeps a weapon off the HUD strip until Naebun owns it and out of giveWeapons' default.
+// `prepared: true` keeps a weapon off the HUD strip until Freddie owns it and out of giveWeapons' default.
 // kind 'beam' is a held-trigger hitscan, 'grenade' a thrown bouncing projectile, 'cone' an instant shockwave in front.
 // Every number here is for normal mode (debug mode only multiplies damage and fire rate, as for the other weapons).
 // ---------------------------------------------------------------------------------------------
@@ -272,12 +272,12 @@ export const RECORDS = [
 
 // ---------------------------------------------------------------------------------------------
 // Difficulty (docs/difficulty.md). Hard and Extra Hard are multipliers on top of the normal-mode numbers above, picked once
-// per run on the difficulty screen and saved. They change robots only: never Naebun's weapons, health, pickups, stun
+// per run on the difficulty screen and saved. They change robots only: never Freddie's weapons, health, pickups, stun
 // durations or score values, and never the maps or what is placed where. Normal is all 1s and leaves ENEMY_DEFS untouched.
 // Balance is still for normal mode alone: tune the table below, never the base numbers against it, and never against debug.
 // The first guesses (Hard 1.5 / 1.25 / 1.1 / 0.9, Extra 2 / 1.5 / 1.2 / 0.8) were too much for level 2 with the sim bots: the good bot
 // won 53 and 13 percent of runs there. These are the tuned values; the runs behind them are in docs/difficulty.md.
-//   damage  multiplies what a robot does to Naebun: melee, slam, bottles, the Longshot's shot, the Shaken's blast on Naebun
+//   damage  multiplies what a robot does to Freddie: melee, slam, bottles, the Longshot's shot, the Shaken's blast on Freddie
 //   health  multiplies a robot's hp (a Nurse's revive is a fraction of the new maximum, so it follows)
 //   speed   multiplies how fast a robot walks (the Shaken's lunge too); projectile speed and the enrage factor are left alone
 //   windup  multiplies how long a robot telegraphs before it strikes (0.9 = 10 percent quicker); see TELEGRAPH_FLOOR
@@ -289,7 +289,7 @@ export const DIFFICULTY = {
 };
 export const DIFFICULTY_ORDER = ['normal', 'hard', 'extra'];
 // A warning is never shortened below this many seconds (a wind-up already shorter than it is left as it is). It is the time
-// Naebun gets to see a swing, a lock or a fuse and step out of it, so it matters more than any multiplier.
+// Freddie gets to see a swing, a lock or a fuse and step out of it, so it matters more than any multiplier.
 export const TELEGRAPH_FLOOR = 0.35;
 
 const quicker = (secs, k) => (Number.isFinite(secs) ? Math.max(secs * k, Math.min(secs, TELEGRAPH_FLOOR)) : secs);

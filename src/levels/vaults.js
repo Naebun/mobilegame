@@ -1,4 +1,4 @@
-// Level 2, the Vaults: the arched stone cellars under South Bridge and Mary King's Close. Nearly dark, so Naebun's torch
+// Level 2, the Vaults: the arched stone cellars under South Bridge and Mary King's Close. Nearly dark, so Freddie's torch
 // and the wall torches matter. Pure data (no three.js), so it also loads under plain Node. src/levels/vaults-decor.js
 // dresses it and src/world.js builds it.
 
@@ -126,7 +126,7 @@ export const LEVEL_DEF = {
   fog: { colour: 0x04060a, near: 2, far: 26 },
   ambient: { sky: 0x7d8cab, ground: 0x34302f, intensity: 0.08 },
   look: { exposure: 1.25, bloom: 0.7, vignette: 0.5, grade: { lift: [0.0004, 0.0007, 0.0012], gamma: [0.98, 1.0, 1.02], gain: [1.0, 1.0, 1.04] } },
-  dark: true, // nearly black: Naebun has to fit the torch to the pistol and switch it on
+  dark: true, // nearly black: Freddie has to fit the torch to the pistol and switch it on
   fill: { colour: 0xb8c4e0, intensity: 0.04, range: 5, decay: 1.6 }, // just enough to see your own feet
   torch: { colour: 0xfff0d8, intensity: 32, distance: 24, angle: 0.4, penumbra: 0.9, decay: 1.5, beam: 16 },
 };

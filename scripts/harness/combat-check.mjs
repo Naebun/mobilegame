@@ -62,7 +62,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
   e.hp = e.maxHp;
 }
 
-// ---- the shielded robot turns slowly, so Naebun can get behind it ----
+// ---- the shielded robot turns slowly, so Freddie can get behind it ----
 {
   const { S } = fresh();
   const e = S.enemies.find((q) => q.kind === 'shielded');
@@ -149,7 +149,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
   ok(S.projectiles.every((q) => !(q.weapon && q.weapon.id === 'vinyl')), 'and the disc stops in the robot');
 }
 
-// ---- the Reverb Launcher hurts Naebun when it goes off close ----
+// ---- the Reverb Launcher hurts Freddie when it goes off close ----
 {
   const shoot = (x, z, yaw) => {
     const { S } = fresh();
@@ -174,7 +174,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
   };
   const W_ = WEAPONS.launcher;
   const near = shoot(13.5 * 2, 48 * 2, 0); // two metres from the north wall
-  ok(near.seen && near.lost > 0, `a rocket that bursts two metres away hurts Naebun (lost ${near.lost})`);
+  ok(near.seen && near.lost > 0, `a rocket that bursts two metres away hurts Freddie (lost ${near.lost})`);
   ok(near.lost <= W_.selfDamage, `and never more than selfDamage (${near.lost} of ${W_.selfDamage})`);
   ok(near.back > 0.5 && near.back < 3.5, `and the blast throws them back from the wall, not toward it (${near.back.toFixed(2)} m)`);
   const far = shoot(13.5 * 2, 48.5 * 2, -Math.PI / 2); // down the lane, well clear of the blast
@@ -709,7 +709,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
   // the numbers themselves are tuned with the bots (docs/difficulty.md), so the table is checked for its shape, not pinned
   for (const k of ['damage', 'health', 'speed']) ok(DIFFICULTY.normal[k] < DIFFICULTY.hard[k] && DIFFICULTY.hard[k] < DIFFICULTY.extra[k] && DIFFICULTY.hard[k] <= 2 && DIFFICULTY.extra[k] <= 2.5, `${k} rises from normal to hard to extra (${DIFFICULTY.normal[k]}, ${DIFFICULTY.hard[k]}, ${DIFFICULTY.extra[k]})`);
   ok(DIFFICULTY.normal.windup > DIFFICULTY.hard.windup && DIFFICULTY.hard.windup > DIFFICULTY.extra.windup && DIFFICULTY.extra.windup >= 0.7, `wind-ups get shorter, by at most 30 percent (${DIFFICULTY.normal.windup}, ${DIFFICULTY.hard.windup}, ${DIFFICULTY.extra.windup})`);
-  ok(DIFFICULTY.hard.speed <= 1.2 && DIFFICULTY.extra.speed <= 1.2 && 3.6 * DIFFICULTY.extra.speed < PLAYER.speed, 'no robot, the quick Shaken included, can outwalk Naebun in any mode');
+  ok(DIFFICULTY.hard.speed <= 1.2 && DIFFICULTY.extra.speed <= 1.2 && 3.6 * DIFFICULTY.extra.speed < PLAYER.speed, 'no robot, the quick Shaken included, can outwalk Freddie in any mode');
 
   // the pure function: every kind, every mode, every number it is meant to touch and none it is not
   for (const kind of KINDS) {
@@ -728,7 +728,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
       same([d.reach, d.swing, d.cooldown, d.shotInterval, d.projSpeed, d.keepMin, d.keepMax, d.range, d.wakeRange, d.shield, d.turn], [base.reach, base.swing, base.cooldown, base.shotInterval, base.projSpeed, base.keepMin, base.keepMax, base.range, base.wakeRange, base.shield, base.turn], 'reach, swing, cooldown, shot interval, projectile speed, ranges and shield');
       if (base.enrage) same(d.enrage, base.enrage, 'the enrage block (its speed factor is a multiplier on top)');
       if (base.slam) ok(d.slam.damage === sc(base.slam.damage, D.damage) && d.slam.reach === base.slam.reach && d.slam.swing === base.slam.swing, `${kind} ${m}: the slam does ${d.slam.damage}`);
-      if (base.burst) ok(d.burst.player === sc(base.burst.player, D.damage) && d.burst.robots === base.burst.robots && d.burst.radius === base.burst.radius, `${kind} ${m}: the blast hurts Naebun for ${d.burst.player} and other robots for ${d.burst.robots} (unscaled)`);
+      if (base.burst) ok(d.burst.player === sc(base.burst.player, D.damage) && d.burst.robots === base.burst.robots && d.burst.radius === base.burst.radius, `${kind} ${m}: the blast hurts Freddie for ${d.burst.player} and other robots for ${d.burst.robots} (unscaled)`);
       if (base.prime) ok(near2(d.prime.speed, base.prime.speed * D.speed, 1e-9) && d.prime.range === base.prime.range, `${kind} ${m}: the lunge is ${d.prime.speed.toFixed(1)} m/s`);
       if (base.revive) same(d.revive, base.revive, 'the revive block (a fraction of the scaled maximum)');
       if (base.charge) ok(d.charge.turn === base.charge.turn && d.shot.halfWidth === base.shot.halfWidth, `${kind} ${m}: the laser swings and the shot is as wide as before`);
@@ -829,7 +829,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
       let path = 0;
       run(S, 1, input(), () => { path += Math.hypot(e.x - px, e.z - pz); px = e.x; pz = e.z; });
       ok(near2(path, 3.4 * D.speed, 0.15), label(`a Fizzbang covers ${path.toFixed(2)} m in a second (3.4 x ${D.speed})`));
-      ok(3.4 * D.speed < PLAYER.speed && 3.3 * D.speed < PLAYER.speed && 3.6 * D.speed < PLAYER.speed, label(`the fastest melee walker (Shaken, ${(3.6 * D.speed).toFixed(2)} m/s) still cannot catch Naebun walking (${PLAYER.speed})`));
+      ok(3.4 * D.speed < PLAYER.speed && 3.3 * D.speed < PLAYER.speed && 3.6 * D.speed < PLAYER.speed, label(`the fastest melee walker (Shaken, ${(3.6 * D.speed).toFixed(2)} m/s) still cannot catch Freddie walking (${PLAYER.speed})`));
     }
 
     // a bottle: its damage, and the Bampot's aim time
@@ -913,7 +913,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
       ok(near2(tFire - tCh, quick(C.track, D.windup) + quick(C.lock, D.windup), 0.08), label(`the whole charge takes ${(tFire - tCh).toFixed(2)} s`));
     }
 
-    // the Shaken's blast: Naebun takes the scaled figure, other robots the unscaled one
+    // the Shaken's blast: Freddie takes the scaled figure, other robots the unscaled one
     {
       setup(mode);
       const sh = spawn('shaken', lane.x0, lane.z, -Math.PI / 2);
@@ -925,7 +925,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
       kill(sh);
       const dp = Math.hypot(S.player.x - sh.x, S.player.z - sh.z);
       const want = Math.round(sc(b.player, D.damage) * (1 - (1 - b.floor) * Math.min(1, dp / b.radius)));
-      ok(h0 - hpNow() === want, label(`the blast costs Naebun ${h0 - hpNow()} (${b.player} x ${D.damage} with the falloff at ${dp.toFixed(1)} m)`));
+      ok(h0 - hpNow() === want, label(`the blast costs Freddie ${h0 - hpNow()} (${b.player} x ${D.damage} with the falloff at ${dp.toFixed(1)} m)`));
       const dr = Math.hypot(other.x - sh.x, other.z - sh.z);
       const lostRobot = other.maxHp - other.hp;
       ok(near2(lostRobot, b.robots * (1 - (1 - b.floor) * Math.min(1, dr / b.radius)), 0.01), label(`the blast costs a robot ${lostRobot.toFixed(1)} hp, the same as in normal mode`));
@@ -947,15 +947,15 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
     }
   }
 
-  // Naebun is not scaled: weapons, health and the clip are the same in every mode
+  // Freddie is not scaled: weapons, health and the clip are the same in every mode
   for (const mode of DIFFICULTY_ORDER) {
     setup(mode);
     game.testHook('play');
     const st = game.testHook('stats');
-    ok(st.maxHealth === 100 && st.damageMult === 1 && near(st.fireInterval, WEAPONS.pistol.interval), `${mode}: Naebun has 100 health, normal damage and the pistol's own fire rate`);
+    ok(st.maxHealth === 100 && st.damageMult === 1 && near(st.fireInterval, WEAPONS.pistol.interval), `${mode}: Freddie has 100 health, normal damage and the pistol's own fire rate`);
   }
 
-  // debug mode stacks on top and is not the same thing: Naebun 2x, robots still scaled by the mode alone
+  // debug mode stacks on top and is not the same thing: Freddie 2x, robots still scaled by the mode alone
   {
     S.debugMode = true;
     for (const mode of DIFFICULTY_ORDER) {
@@ -963,7 +963,7 @@ function setEnemy(S, e, x, z, yaw) { e.x = x; e.z = z; e.yaw = yaw; e.kx = e.kz 
       game.testHook('play');
       S.enemies.length = 0; // 'play' respawned the level's own robots
       const st = game.testHook('stats');
-      ok(st.maxHealth === 200 && st.damageMult === 2 && near(st.fireInterval, WEAPONS.pistol.interval / 2), `debug ${mode}: Naebun 2x health, 2x damage, 2x fire rate`);
+      ok(st.maxHealth === 200 && st.damageMult === 2 && near(st.fireInterval, WEAPONS.pistol.interval / 2), `debug ${mode}: Freddie 2x health, 2x damage, 2x fire rate`);
       const e = spawn('fizzbang', lane.x0, lane.z, -Math.PI / 2);
       ok(e.maxHp === sc(60, DIFFICULTY[mode].health) && e.def.damage === sc(12, DIFFICULTY[mode].damage), `debug ${mode}: the robots are exactly the ${mode} robots (${e.maxHp} hp, ${e.def.damage} damage)`);
       S.player.maxHealth = S.player.health = 1000;

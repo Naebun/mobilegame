@@ -322,7 +322,7 @@ if (CHILD) {
   press('mode:extra');
   press('start');
   ok(S.difficulty === 'extra' && S.mode === 'intro', 'a debug run can pick Extra Hard');
-  ok(hpOf('fizzbang').every((h) => h === Math.round(60 * DIFFICULTY.extra.health)) && S.player.maxHealth === 200, 'with Extra Hard robots, and Naebun on 2x health');
+  ok(hpOf('fizzbang').every((h) => h === Math.round(60 * DIFFICULTY.extra.health)) && S.player.maxHealth === 200, 'with Extra Hard robots, and Freddie on 2x health');
   ok(snapshot() === before && wrote.cookie === w0.cookie && wrote.ls === w0.ls, 'starting it wrote neither the cookie nor local storage');
   step([], 60 * 5);
   S.score = 99999;

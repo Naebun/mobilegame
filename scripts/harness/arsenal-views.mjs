@@ -19,7 +19,7 @@ const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle
 const errs = [];
 const WAIT = Number(process.env.WAIT || 1600);
 
-// the open lane on the Cowgate's dance floor: Naebun at x = 20, z = 65, facing east
+// the open lane on the Cowgate's dance floor: Freddie at x = 20, z = 65, facing east
 const LANE = { x: 20, z: 65, yaw: -Math.PI / 2 };
 
 for (const [tag, W, H] of [['portrait', 390, 844], ['landscape', 844, 390]]) {
@@ -29,7 +29,7 @@ for (const [tag, W, H] of [['portrait', 390, 844], ['landscape', 844, 390]]) {
   await page.goto(`http://localhost:${PORT}/?test&q=${process.env.Q || 'medium'}&mobile`);
   await page.waitForFunction(() => window.__game && window.__game.getState().player, null, { timeout: 120000 });
 
-  // a clean level with no robots about, Naebun in the lane, everything in his pockets
+  // a clean level with no robots about, Freddie in the lane, everything in his pockets
   const reset = async (level = 1, weapon = 'pistol') => {
     await page.evaluate(async ([level, weapon, LANE]) => {
       const g = window.__game;
@@ -106,7 +106,7 @@ for (const [tag, W, H] of [['portrait', 390, 844], ['landscape', 844, 390]]) {
   }
 
   if (want.includes('pickups')) {
-    // three rows in front of Naebun: the weapons, then the upgrades, then the four records
+    // three rows in front of Freddie: the weapons, then the upgrades, then the four records
     const lay = async (items, forward, spread) => {
       await ev(async ([items, forward, spread, LANE]) => {
         const g = window.__game;
@@ -116,7 +116,7 @@ for (const [tag, W, H] of [['portrait', 390, 844], ['landscape', 844, 390]]) {
         S.pickups.length = 0;
         items.forEach((def, i) => {
           const lat = (i - (items.length - 1) / 2) * spread;
-          // east is forward; the right of Naebun is +z (he faces east, so right = south)
+          // east is forward; the right of Freddie is +z (he faces east, so right = south)
           ARS.spawnPickup({ ...def, x: LANE.x + forward, z: LANE.z + lat });
         });
         S.player.health = 1e6;

@@ -41,7 +41,7 @@ const run = (S, seconds, inp = input(), each) => {
     if (each && each(t) === false) return;
   }
 };
-// the open lane along tile row 32 of the Cowgate's dance floor: Naebun at x = 20 facing east, z = 65
+// the open lane along tile row 32 of the Cowgate's dance floor: Freddie at x = 20 facing east, z = 65
 const LANE = { x: 20, z: 65, yaw: -Math.PI / 2 };
 const place = (x, z, yaw) => { game.testHook('teleport', { x, z, yaw }); const S = game.getState(); S.player.health = S.player.maxHealth = 1e6; S.player.pitch = 0; };
 // bring a robot back to life, somewhere, awake or not, and make it stand still
@@ -109,7 +109,7 @@ const give = (S, w) => { game.testHook('give', w); S.player.weapon = w; S.player
 
 // ---- where the levels place them (docs/placement.md) ----
 // The intended placement. Changing a map means changing this table. Weapons, upgrades and records are per level and per
-// run: Naebun starts every level with the pistol, no upgrade and (in the run) no record, as before.
+// run: Freddie starts every level with the pistol, no upgrade and (in the run) no record, as before.
 const PLACED = {
   1: { weapon: ['airhorn'], upgrade: ['clip', 'reload'], record: ['haar', 'bypass', 'gala', 'pipes', 'wee'] },
   2: { weapon: ['beam', 'grenade'], upgrade: ['altfire', 'clip', 'reload'], record: ['supper', 'tram', 'hold', 'foot', 'refund'] },
@@ -153,11 +153,11 @@ const PLACED = {
       if (idx === bossIdx) ok(pk.kind === 'record' && k === w.doors.length, `level ${n}: ${pk.id} in the boss area lies behind the exit door (needs ${k} doors, the level has ${w.doors.length})`);
       else ok(k === Math.max(1, idx), `level ${n}: ${pk.id} (area ${idx + 1}) is reachable with exactly the doors up to its area (${k})`);
     }
-    // the running game: the pickups are in S.pickups with meshes, Naebun has none of it, a debug-free run
+    // the running game: the pickups are in S.pickups with meshes, Freddie has none of it, a debug-free run
     const g = fresh(Number(n));
     ok(g.S.pickups.filter((q) => q.def.kind === 'record').length === 5 && g.S.pickups.every((q) => q.mesh), `level ${n}: five record pickups with meshes in the game`);
     ok(g.S.pickups.filter((q) => q.def.kind === 'upgrade').length === want.upgrade.length, `level ${n}: ${want.upgrade.length} upgrade pickups in the game`);
-    ok(!g.p.owned.beam && !g.p.owned.grenade && !g.p.owned.airhorn && g.p.upgrades.clip === 0 && g.p.upgrades.altfire === 0 && g.S.runRecords.length === 0, `level ${n}: Naebun starts with none of it`);
+    ok(!g.p.owned.beam && !g.p.owned.grenade && !g.p.owned.airhorn && g.p.upgrades.clip === 0 && g.p.upgrades.altfire === 0 && g.S.runRecords.length === 0, `level ${n}: Freddie starts with none of it`);
     for (const a of w.areas) for (const sp of a.spawns) ok(ENEMY_DEFS[sp.kind], `level ${n}: spawn kind ${sp.kind} exists`);
   }
   ok(levels >= 2, `checked every level in LEVEL_DEFS (${levels})`);
@@ -400,7 +400,7 @@ const PLACED = {
   c.speedMult = 1; c.cool = 0;
   control.p.health = control.p.maxHealth = 1000;
   run(control.S, 2.5);
-  ok(control.p.health < 1000, `without a stun the robot hits Naebun (${(1000 - control.p.health).toFixed(0)} damage in 2.5 s)`);
+  ok(control.p.health < 1000, `without a stun the robot hits Freddie (${(1000 - control.p.health).toFixed(0)} damage in 2.5 s)`);
   const { S, p, ARS } = fresh(1);
   place(LANE.x, LANE.z, LANE.yaw);
   const e = stand(S, 'fizzbang', LANE.x + 1.3, LANE.z, { awake: true, hp: 1e6 });
@@ -413,7 +413,7 @@ const PLACED = {
   const z0 = e.z;
   const h0 = p.health;
   run(S, 2.3);
-  ok(p.health === h0, 'a stunned robot does not hurt Naebun');
+  ok(p.health === h0, 'a stunned robot does not hurt Freddie');
   ok(Math.hypot(e.x - x0, e.z - z0) < 0.05 && e.state !== 'swing' && e.state !== 'windup', `and does not move or attack (${e.state})`);
   run(S, 0.3);
   ok(!(e.stunT > 0), 'the stun wears off');
@@ -456,7 +456,7 @@ const PLACED = {
   ok(dmg > 0 && dmg <= w.damage, `little damage (${dmg.toFixed(1)}, at most ${w.damage})`);
   run(S, 0.8);
   const moved = Math.hypot(bots.centre.x - start.centre[0], bots.centre.z - start.centre[1]);
-  ok(moved > 0.8 && bots.centre.x > start.centre[0], `knockback shoves it away from Naebun (${moved.toFixed(2)} m)`);
+  ok(moved > 0.8 && bots.centre.x > start.centre[0], `knockback shoves it away from Freddie (${moved.toFixed(2)} m)`);
   ok(Math.hypot(bots.wide60.x - start.wide60[0], bots.wide60.z - start.wide60[1]) < 0.01, 'a robot outside the cone is not shoved');
   // a boss is shoved and stunned far less
   const boss = stand(S, 'bouncer', ...at(3.5, 0), { hp: 5000 });
@@ -479,10 +479,10 @@ const PLACED = {
   place(ax, az, -Math.PI / 2);
   const at = (d, deg) => { const a = -Math.PI / 2 + (deg * Math.PI) / 180; return [ax - Math.sin(a) * d, az - Math.cos(a) * d]; };
   ok([...[0, 1, 2, 3, 4, 5, 6].map((d) => at(d, 0))].every(([x, z]) => !W.isSolidAt(x, z)), 'the level 2 arena is open');
-  // the airhorn ignores a shield and still stuns and shoves a shielded robot facing Naebun
+  // the airhorn ignores a shield and still stuns and shoves a shielded robot facing Freddie
   give(S, 'airhorn');
   const sh = stand(S, 'shielded', ...at(3, 0), { hp: 500 });
-  sh.yaw = -Math.PI / 2 + Math.PI; // facing west, towards Naebun: the shield is up
+  sh.yaw = -Math.PI / 2 + Math.PI; // facing west, towards Freddie: the shield is up
   const h0 = sh.hp;
   ARS.blast(WEAPONS.airhorn, { damage: 1 });
   ok(sh.stunT > 0 && h0 - sh.hp > WEAPONS.airhorn.damage * 0.5, `a shield does not stop the airhorn (${(h0 - sh.hp).toFixed(1)} damage, stunned ${sh.stunT.toFixed(2)} s)`);
@@ -506,7 +506,7 @@ const PLACED = {
   // beam on the shielded one: the shield still applies (a hitscan from the front), so the beam is a poor answer to it
   give(S, 'beam');
   place(ax, az, -Math.PI / 2);
-  sh.x = ax + 4; sh.z = az; sh.stunT = 0; sh.hp = sh.maxHp = 1e6; sh.yaw = -Math.PI / 2; // facing east, away from Naebun: its back to the gun
+  sh.x = ax + 4; sh.z = az; sh.stunT = 0; sh.hp = sh.maxHp = 1e6; sh.yaw = -Math.PI / 2; // facing east, away from Freddie: its back to the gun
   run(S, 0.5, hold(S, ' '));
   const back = sh.maxHp - sh.hp;
   sh.hp = sh.maxHp; sh.yaw = Math.PI / 2; p.ammo.beam = WEAPONS.beam.clip; p.beam.ramp = 0; p.beam.target = null;
